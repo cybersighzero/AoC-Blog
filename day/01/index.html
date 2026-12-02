@@ -26,19 +26,42 @@
 <span class="hand" style="top:2%;left:34%;--r:-7deg">← this is not eggnog</span></div>
 <div class="drip"></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene: what the task was and how you first approached it. Write in your own words.]</p>
-<span class="note r" style="--r:4deg;top:1rem">↤ something dripped on this paragraph. probably fine.</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — summary of the Day 01 room/challenge. Add real details from TryHackMe here.]</p>
-<p class="ph">[Placeholder — objectives, difficulty, anything else you want on the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways, concepts, mistakes made.]</p>
-<span class="note l" style="--r:-5deg;top:2rem">actually learned this one ⤴ (underline twice)</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output — no real challenge data]
-$ <span style="opacity:.6">_</span></pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-1.5deg">[screenshot 1]</div><div class="shot" style="--r:1.2deg">[screenshot 2]</div><div class="shot" style="--r:-.5deg">[evidence bag]</div></div>
-<span class="note r" style="--r:6deg;bottom:1rem">exhibit A ⤶ (it moved)</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets, things to revisit.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>Okay, so, I am McSkidy and there is this hacker called GBies. Hmm… Putting my Santa Hat on!</p>
+<p>McSkidy’s workstation runs on an OS called ElfOS (closest to Windows). Every resident’s account is still sitting on the Wareville Workstation.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ GBies. remember that name. i’m already holding a grudge.</span></section>
+<section><h3>Challenge overview</h3>
+<p>Windows records important events as they happen, each with an Event ID. Two are worth knowing today:</p>
+<p><b>4720</b> — a user account was created.<br><b>4624</b> — an account successfully logged in.</p>
+<p>The questions: who has Administrator power on my workstation, which new accounts were created, who was active, and who is <em>not</em> suspicious?</p>
+<p><b>Admins on the workstation:</b> Administrator, betti_user, McSkidy_Admin, vihari.</p></section>
+<section><h3>What I learned</h3>
+<p>There are two suspicious logins. One on <b>30th of November at 22:51</b> by <b>vihari</b>, and the other on <b>1st of December at 3 am</b> by <b>betti_user</b>.</p>
+<p>If nobody should be using “Administrator”, then why did it create the user “betti_user” (29/11/2026 23:47:36)?</p>
+<p>From the Mail Application, we find that “vihari” is the IT Lead — so Vihari is supposed to log in! That leaves us with the log-in on <b>1st of December at 3 am</b> by <b>betti_user</b>. Therefore, I’ll be disabling that account. And we got the flag!</p>
+<span class="note l" style="--r:-5deg;top:2rem">the IT Lead logging in = fine. the 3am guy = not fine ⤴</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: <b>Event Viewer</b> (Event IDs 4720 and 4624) and the <b>Mail Application</b> on the ElfOS workstation.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;event viewer — new accounts created (4720)</div><pre>30/11/2026 10:05:22; account created: "vihari"; by: "buzz"
+29/11/2026 23:47:36; account created: "Administrator"; by: "betti_user"
+18/11/2026 11:20:14; account created: "holly"; by: "vihari"</pre></div></section>
+<section><h3>Screenshots &amp; evidence</h3>
+<figure class="evidence" style="--r:-1deg"><a href="../../assets/screens/day-01/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-01.png" alt="Event Viewer showing recent logins" loading="lazy"></a><figcaption>Who was active?</figcaption></figure>
+<figure class="evidence" style="--r:.8deg"><a href="../../assets/screens/day-01/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-02.png" alt="Screenshot used to rule accounts out" loading="lazy"></a><figcaption>Who is NOT suspicious?</figcaption></figure>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-01/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-03.png" alt="Mail application showing vihari as IT Lead" loading="lazy"></a><figcaption>Mail Application: vihari is the IT Lead</figcaption></figure>
+<figure class="evidence" style="--r:1deg"><a href="../../assets/screens/day-01/shot-04.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-04.png" alt="Disabling the betti_user account" loading="lazy"></a><figcaption>Disabling the suspicious account</figcaption></figure>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-01/shot-05.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-05.png" alt="Flag screen after disabling the account" loading="lazy"></a><figcaption>We got the flag!</figcaption></figure>
+<span class="note r" style="--r:6deg;bottom:1rem">exhibit A ⤶ (it was in the logs the whole time)</span></section>
+<section><h3>Personal notes — snooping around</h3>
+<p><em>Got some free time? Snoop around the workstation and you can find out how this malicious user got admin access in the first place. Spoiler: the root cause is related to passwords! Come back tomorrow to learn all about password security.</em></p>
+<p>So! Let’s snoop around a bit. In the recycle bin we find the todo.txt that says: “Admin password is STILL the default. Change it after the holidays!”</p>
+<p><b>SO I GUESS BUZZ MESSED UP! This intern…</b></p>
+<figure class="evidence" style="--r:1.2deg"><a href="../../assets/screens/day-01/shot-06.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-06.png" alt="A funny find on the workstation" loading="lazy"></a><figcaption>We also have this LOL:</figcaption></figure>
+<p>Oh, and if we click on that little snowman we get this! That’s funny. Lol.</p>
+<figure class="evidence" style="--r:-1.4deg"><a href="../../assets/screens/day-01/shot-07.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-07.png" alt="What the snowman gives you when clicked" loading="lazy"></a><figcaption>The snowman</figcaption></figure>
+<p>YO NO WAY IT GIVES AWAY THE FLAG JUST LIKE THAT AFTER A FEW CLICKS YO STEVE THE REAL EASTER EGG!</p>
+<figure class="evidence" style="--r:.6deg"><a href="../../assets/screens/day-01/shot-08.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-01/shot-08.png" alt="The easter egg flag screen" loading="lazy"></a><figcaption>The real easter egg</figcaption></figure>
+</section>
 </article>
 <section class="gate"><h3>End of case file 001</h3><p>One more scroll and the room changes. Or just use the button, I’m not a monster.</p>
 <a class="btn" data-soft href="../02/">ENTER DAY 02</a><div class="gate-bar dn"><i></i></div></section>
