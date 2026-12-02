@@ -8,7 +8,7 @@
     a.href='day/'+n+'/';
     a.style.setProperty('--r',((rnd()-.5)*9).toFixed(1)+'deg');
     a.style.setProperty('--y',Math.round(rnd()*30-8)+'px');
-    a.innerHTML='<span class="rip">R.I.P.</span><b>'+n+'</b><span class="dig">'+(i===1?'exhumed':'dig it up')+'</span>';
+    a.innerHTML='<span class="rip">CASE</span><b>'+n+'</b><span class="dig">'+(i===1?'case closed':'on call')+'</span>';
     a.setAttribute('aria-label','Day '+n);
     grid.appendChild(a);
   }
