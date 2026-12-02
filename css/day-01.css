@@ -1,0 +1,21 @@
+/* DAY 01 — BLOOD RAIN. burgundy / dried blood / near-black / ivory / grey */
+body.day-01{--d-bg:#13060a;--d-text:#e4dccb;--d-accent:#a3202b;--d-accent2:#d9c9a6;--d-panel:rgba(24,10,14,.9);--d-line:#5a2a30}
+body.day-01::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 120%,#4a0d17,transparent 60%),linear-gradient(#050203,#1b0910 70%)}
+.clouds{position:fixed;top:0;left:0;width:100%;height:46vh;overflow:hidden;z-index:1;pointer-events:none;opacity:.9}
+.clouds::before{content:"";position:absolute;top:-10%;left:0;width:240%;height:100%;
+  background:radial-gradient(ellipse 14% 40% at 8% 30%,#242026,transparent),radial-gradient(ellipse 18% 45% at 24% 15%,#1c181d,transparent),
+  radial-gradient(ellipse 15% 38% at 40% 35%,#2b262c,transparent),radial-gradient(ellipse 20% 46% at 58% 12%,#1a161b,transparent),
+  radial-gradient(ellipse 14% 40% at 74% 32%,#27222a,transparent),radial-gradient(ellipse 18% 44% at 92% 18%,#1d191e,transparent);
+  animation:drift 70s linear infinite}
+@keyframes drift{to{transform:translateX(-42%)}}
+.flash{position:fixed;inset:0;z-index:30;pointer-events:none;background:#cfd6ff;opacity:0;mix-blend-mode:screen;animation:bolt 13s infinite}
+@keyframes bolt{0%,88%,100%{opacity:0}89%{opacity:.32}90%{opacity:.04}91%{opacity:.45}94%{opacity:0}}
+body.day-01 .dhero h1{color:var(--d-text)}
+body.day-01 .dhero h2{color:#b8232f;text-shadow:3px 3px 0 #000,0 0 22px rgba(160,20,30,.6)}
+.drip{position:absolute;top:100%;left:0;right:0;height:46px;z-index:6;pointer-events:none;
+  background:radial-gradient(circle 9px at 12% 0,#8a1420 98%,transparent),radial-gradient(circle 12px at 33% 0,#8a1420 98%,transparent),radial-gradient(circle 8px at 71% 0,#8a1420 98%,transparent);
+  animation:float 5s ease-in-out infinite}
+.wet{position:relative;overflow:hidden}
+body.day-01 .term pre{color:#e8c8c8}
+body.day-01 .gate h3{color:var(--d-accent2)}

@@ -1,0 +1,10 @@
+/* DAY 02 — a completely different world: frozen pine / ice / antique gold. Placeholder identity; redesign freely. */
+body.day-02{--d-bg:#0b221d;--d-text:#e6efe6;--d-accent:#c49a3c;--d-accent2:#bcd8cf;--d-panel:rgba(8,36,30,.9);--d-line:#2f5d4f}
+body.day-02::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 0,rgba(120,200,180,.28),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(196,154,60,.18),transparent 50%),linear-gradient(#06130f,#0f3a30)}
+body.day-02 .dhero h2{color:var(--d-accent);text-shadow:3px 3px 0 #000,0 0 22px rgba(196,154,60,.5)}
+body.day-02 .btn{color:#06130f;background:var(--d-accent)}
+body.day-02 .term pre{color:#cfe8ff}
+.lights{position:absolute;left:0;right:0;top:0;height:26px;z-index:6;pointer-events:none;
+  background:radial-gradient(circle 6px at 30px 14px,#c49a3c,transparent 70%) 0 0/70px 26px repeat-x,radial-gradient(circle 6px at 65px 18px,#bcd8cf,transparent 70%) 0 0/70px 26px repeat-x;
+  animation:blink 2.2s steps(1) infinite}
