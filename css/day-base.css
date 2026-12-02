@@ -42,3 +42,7 @@ article p+p{margin-top:.9rem}
 #veil::after{content:attr(data-label);font:clamp(1.8rem,6vw,4rem) var(--f-display);color:var(--ivory);letter-spacing:.1em;text-shadow:3px 3px 0 #000;text-align:center}
 @media(max-width:820px){.dhero{grid-template-columns:1fr;min-height:0}.dscene{min-height:360px}}
 #stage{position:relative;z-index:2;overflow-x:clip}
+body.day{overscroll-behavior-y:contain}
+.rise{position:relative;z-index:21;text-align:center;font:.85rem var(--f-type);padding:.6rem 1rem 0;opacity:.75}
+.rise .gate-bar{margin:.3rem auto 0;max-width:12rem;height:4px}
+.rise .gate-bar i{transform-origin:right}
