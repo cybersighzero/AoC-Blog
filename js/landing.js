@@ -1,6 +1,6 @@
 /* Builds the 24 tombstones. Tweak look per stone via the CSS vars set below (--r tilt, --y drop). */
 (()=>{
-  const DONE=2; // days completed: bump this each time you finish a day
+  const DONE=(window.AOC&&AOC.done)||0; // set in js/tickets.js
   const grid=document.getElementById('days');
   let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280; // seeded: layout stays "random" but stable
   for(let i=1;i<=24;i++){

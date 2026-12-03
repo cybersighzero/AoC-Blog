@@ -53,7 +53,7 @@
       B.className='day entering '+[...doc.body.classList].filter(c=>c!=='day').join(' ');
       for(const a of ['day','fx','next','bg','label','nextBg','nextLabel','prev','prevBg','prevLabel']){ if(doc.body.dataset[a]!==undefined)B.dataset[a]=doc.body.dataset[a]; else delete B.dataset[a]; }
       $('#stage').innerHTML=doc.querySelector('#stage').innerHTML;
-      document.title=doc.title; jump(d===-1?document.documentElement.scrollHeight:0); lock=performance.now()+1500; FX.set(B.dataset.fx);
+      if(window.renderTickets)renderTickets(); document.title=doc.title; jump(d===-1?document.documentElement.scrollHeight:0); lock=performance.now()+1500; FX.set(B.dataset.fx);
       await wait(60);
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         B.classList.remove('entering');

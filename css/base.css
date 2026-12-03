@@ -35,3 +35,12 @@ body.entering .decor{opacity:0;transition:none}
   background:var(--blood);color:var(--ivory);padding:.55rem 1.4rem;border:3px solid var(--ink);
   box-shadow:5px 6px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .15s,box-shadow .15s,background .2s;cursor:pointer}
 .btn:hover{transform:rotate(1deg) translate(-2px,-3px);box-shadow:8px 10px 0 var(--ink);background:var(--blood-hi)}
+/* TICKET COUNTER (nav). Numbers live in js/tickets.js */
+.tickets{display:inline-flex;align-items:center;gap:.45rem;font:.8rem/1 var(--f-type);color:var(--ivory);white-space:nowrap;
+  padding:.38rem .9rem;background:rgba(10,6,8,.75);border:2px dashed var(--gold);border-radius:6px;transform:rotate(-1.5deg);
+  -webkit-mask:radial-gradient(circle 5px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 5px at 0 50%,transparent 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 5px at 100% 50%,transparent 97%,#000) right/51% 100% no-repeat}
+.tickets .tk-label{color:var(--gold);letter-spacing:.12em;font-size:.7rem}
+.tickets b{font-size:.95rem}
+.tk-bar{width:56px;height:6px;background:rgba(255,255,255,.14);border:1px solid var(--gold)}
+.tk-bar i{display:block;height:100%;width:var(--w,0%);background:var(--gold);min-width:3px}
