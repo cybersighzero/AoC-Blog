@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 02 — The Dead Log</title>
+<title>Day 02 — Old Habits — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-02.css">
@@ -11,25 +11,79 @@
 <img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="top:20px;left:8%;width:46px"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="top:14px;left:62%;width:36px;--t:7s">
 <div class="rise"><span>↑ keep scrolling up to return to Day 01 — Blood Rain</span><div class="gate-bar up"><i></i></div></div><header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../01/">← Day 01</a><span class="pill off">Day 03 (locked)</span></header>
 <section class="dhero"><div><p class="label">CASE FILE 002 — DECEMBER 02</p>
-<h1>Day 02 — title tbd.</h1><h2>A different room entirely.</h2>
-<p class="sub">Placeholder. The rain stopped. Someone is still inside the network.</p></div>
+<h1>Old habits die hard.</h1><h2>So do weak passwords.</h2>
+<p class="sub">Someone got into SleighTrack. The elves reused their passwords. Naturally.</p></div>
 <div class="dscene"><img class="decor float" src="../../assets/decor/tree.png" alt="" style="right:10%;bottom:0;width:min(280px,60%);--r:3deg;--z:7">
 <img class="decor " src="../../assets/decor/candy-cane.png" alt="" style="left:6%;bottom:0;width:60px;--r:-10deg"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:30%;bottom:-10px;width:90px;--r:6deg">
 <img class="decor " src="../../assets/decor/skull.png" alt="" style="right:0;bottom:0;width:60px;--r:-8deg;--z:9"></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene: what the task was and how you first approached it. Write in your own words.]</p>
-<span class="note r" style="--r:4deg;top:1rem">↤ something dripped on this paragraph. probably fine.</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — summary of the Day 02 room/challenge. Add real details from TryHackMe here.]</p>
-<p class="ph">[Placeholder — objectives, difficulty, anything else you want on the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways, concepts, mistakes made.]</p>
-<span class="note l" style="--r:-5deg;top:2rem">actually learned this one ⤴ (underline twice)</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output — no real challenge data]
-$ <span style="opacity:.6">_</span></pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-1.5deg">[screenshot 1]</div><div class="shot" style="--r:1.2deg">[screenshot 2]</div><div class="shot" style="--r:-.5deg">[evidence bag]</div></div>
-<span class="note r" style="--r:6deg;bottom:1rem">exhibit A ⤶ (it moved)</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets, things to revisit.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>so! today we are dealing with someone who gained unauthorized access on SleighTrack which is town's mission-critical gift-tracking system</p>
+<p>we seek comfort and repeat old habits coz old habits die hard! we create patterns like qwerty, store passwords openly etc etc</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ old habits die hard. so do weak passwords.</span></section>
+<section><h3>Challenge overview</h3>
+<p>now the ways these pass can be used? bruteforce, dictionary attack and credential stuffing</p>
+<p>they key? use long (the most important), unpredictable passwords and use them for a single account</p>
+<p>Now onto the investigation. the real rise is that the elves were reusing the same weak passwords across SleighTrack and their personal accounts. One breach, and an attacker walks into everything.</p>
+<p>Now we begin with the challenge! Heh. Elf Robin, a hacker from Wareville is gonna help us out with this.</p>
+<figure class="evidence" style="--r:-1deg"><a href="../../assets/screens/day-02/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-01.png" alt="Elf Robin, a hacker from Wareville" loading="lazy"></a><figcaption>Elf Robin, a hacker from Wareville</figcaption></figure></section>
+<section><h3>What I learned</h3>
+<p>So, use a password manager. It reduces risk, creates stronger passwords, autofills our passwords for us so there's fewer chances of mistakes, is convenient, and lastly provides increased security!</p>
+<p>Strong, unique passwords ARE helpful, BUT it is something you know! and anything you know CAN be stolen.</p>
+<p>Multi-Factor Authentication (MFA) closes that gap! It checks for factors like:</p>
+<p><b>Something you know:</b> your password or PIN.<br><b>Something you have:</b> your phone, an authenticator app, or a hardware key.<br><b>Something you are:</b> your fingerprint or face.</p>
+<p>Steal one factor and you are locked out.</p>
+<span class="note l" style="--r:-5deg;top:2rem">know / have / are. steal one, still locked out ⤴</span></section>
+<section><h3>First! The Break-In</h3>
+<p>So, we go through a lot of passwords to see where theyll get cracked. For example, Sunset2020 gets cracked at the third checkpoint meanwhile something like mariaselephantindianasophocles does not.</p>
+<figure class="evidence" style="--r:.8deg"><a href="../../assets/screens/day-02/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-02.png" alt="Passwords vs checkpoints" loading="lazy"></a><figcaption>Passwords vs checkpoints</figcaption></figure>
+<p>At the end, we get the FLAG!!! <b>THM{Ch3ckl1st_B34ts_H4ck3rs}</b></p></section>
+<section><h3>Onto The Stalker’s Notebook!</h3>
+<p>Now, as the name suggests… STALKING!!! A hacker wont just stay limited to a dictionary or the most common passwords especially if its targeting someone. they read your public posts and build a guess list made SPECIFICALLY AROUND YOUR LIFE</p>
+<p>For demonstration purposes, we will play the attacker for Elf Maya and her public life.</p>
+<figure class="evidence" style="--r:-.7deg"><a href="../../assets/screens/day-02/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-03.png" alt="Elf Maya’s public life" loading="lazy"></a><figcaption>Elf Maya’s public life</figcaption></figure>
+<p>FROM ALL OF THIS, we learn so MUCH about dearest, lovely Elf Maya. And VOILA! Look what we have here:</p>
+<figure class="evidence" style="--r:1deg"><a href="../../assets/screens/day-02/shot-04.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-04.png" alt="The guess list" loading="lazy"></a><figcaption>The guess list</figcaption></figure>
+<p>And would you look at that! We actually got a match!</p>
+<figure class="evidence" style="--r:-1deg"><a href="../../assets/screens/day-02/shot-05.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-05.png" alt="A match" loading="lazy"></a><figcaption>A match</figcaption></figure>
+<p>The notebook already combined her facts and added the obvious swaps automatically. Now, we play the attacker!</p>
+<h4>First profile</h4>
+<figure class="evidence" style="--r:.6deg"><a href="../../assets/screens/day-02/shot-06.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-06.png" alt="First profile" loading="lazy"></a><figcaption>First profile</figcaption></figure>
+<p>Possible passwords: Jake, Nickels, Bessie, Jake2015, Nickels2015, Bessie2015.</p>
+<p>I am going to try Nickels2015 first. Okay, that is not it. Then, lets try Bessie2015 — and would you look at that, Elf Jake! You really like that mustang huh!</p>
+<h4>Second profile</h4>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-02/shot-07.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-07.png" alt="Second profile" loading="lazy"></a><figcaption>Second profile</figcaption></figure>
+<p>Possible passwords: Priya, Priya2019, Priya7, Milo, Milo2019, Milo7.</p>
+<p>I am going to try Milo7 first. Okay that is wrong. Then, lets try Milo2019 — and, cue the music because Elf Priya is done for as well!</p>
+<h4>Last profile</h4>
+<figure class="evidence" style="--r:.5deg"><a href="../../assets/screens/day-02/shot-08.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-08.png" alt="Last profile" loading="lazy"></a><figcaption>Last profile</figcaption></figure>
+<p>Possible passwords: Tom, 2011, Coffee2011, State2011, Champs2011, Tom2011.</p>
+<p>Attempts:</p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-02/shot-09.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-09.png" alt="Attempts against Elf Tom" loading="lazy"></a><figcaption>Attempts against Elf Tom</figcaption></figure>
+<p>AND PUT IT IN THE BOOKS BECAUSE WE COOKED ELF TOM AS WELL!! THERE IS OUR FLAG!!! <b>THM{Y0ur_P0st5_4r3_Clu35}</b></p>
+<span class="note r" style="--r:6deg;bottom:6rem">your posts are clues. delete the mustang.</span></section>
+<section><h3>The Spare Key</h3>
+<p>Today we shall hack Elf Sam who uses the same passwords for his accounts. From the leaked data of PizzaGo, we find:</p>
+<figure class="evidence" style="--r:.9deg"><a href="../../assets/screens/day-02/shot-10.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-10.png" alt="Leaked PizzaGo data" loading="lazy"></a><figcaption>Leaked PizzaGo data</figcaption></figure>
+<p>When a site is breached, the stolen data is often just a plain list of emails and passwords. PizzaGo's list leaked, and it includes Elf Sam's: sam.rivera@example.com / Sunshine2015.</p>
+<p>NOW WE LOG IN TO DIFFERENT WEBSITE USING THE ATTACKING TECHNIQUE CREDENTIAL STUFFING</p>
+<figure class="evidence" style="--r:-1deg"><a href="../../assets/screens/day-02/shot-11.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-11.png" alt="Credential stuffing, site 1" loading="lazy"></a><figcaption>Credential stuffing, site 1</figcaption></figure>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-02/shot-12.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-12.png" alt="Credential stuffing, site 2" loading="lazy"></a><figcaption>Credential stuffing, site 2</figcaption></figure>
+<p>We managed to log into 2 websites using Credential Stuffing! The bank and the shop survived, but only because Elf Sam happened to use a different password there. That's pure luck, not protection.</p>
+<p>Now we shall try CloudDrive.</p>
+<figure class="evidence" style="--r:-.5deg"><a href="../../assets/screens/day-02/shot-13.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-02/shot-13.png" alt="CloudDrive asks for a second code" loading="lazy"></a><figcaption>CloudDrive asks for a second code</figcaption></figure>
+<p>The password worked, but CloudDrive wants a second code too. WE don't have Elf Sam's phone, so we can't know the real one. This is Multi-Factor Authentication (MFA).</p>
+<p>So the bank and shop survived by luck (a different password). CloudDrive survived by design (a second lock). Let's fix Elf Sam's other accounts for real: enter the password manager.</p>
+<p>AND THE CROWD GOES WILD BECAUSE WE HAVE FOUND THE LAST FLAG AS WELL!! <b>THM{MFA_St0ps_Br34ch3s}</b></p>
+<span class="note l" style="--r:-4deg;top:14rem">luck ≠ security. design = security.</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: the password checker (checkpoints), the Stalker’s Notebook guess-list generator, the leaked PizzaGo data, credential stuffing against different websites, and a password manager.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;guess lists — elves on the menu</div><pre>Elf Jake   : Jake Nickels Bessie Jake2015 Nickels2015 Bessie2015
+             Nickels2015 -> no   Bessie2015 -> match
+Elf Priya  : Priya Priya2019 Priya7 Milo Milo2019 Milo7
+             Milo7 -> no         Milo2019 -> match
+Elf Tom    : Tom 2011 Coffee2011 State2011 Champs2011 Tom2011
+Elf Sam    : sam.rivera@example.com / Sunshine2015  (PizzaGo leak)</pre></div></section>
 </article>
 <section class="gate"><h3>The corridor ends here (for now)</h3><p>Day 03 hasn’t been unlocked yet. Add its page and set <code>data-next</code>.</p>
 <a class="btn" href="../../">BACK TO ALL 24 DAYS</a></section></div></body></html>
