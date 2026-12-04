@@ -1,0 +1,6 @@
+/* DAY 18 — placeholder identity (hue 282). Change the --d-* colours, the ::before background and the decor in day/18/index.html. */
+body.day-18{--d-bg:#1c0b22;--d-text:#ece7ef;--d-accent:#b544e4;--d-accent2:#dabce6;--d-panel:rgba(18,8,23,0.9);--d-line:#583267}
+body.day-18::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0,rgba(132,31,173,0.3),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(184,46,132,0.2),transparent 50%),linear-gradient(#0f0613,#271230)}
+body.day-18 .btn{color:#10080b}
+body.day-18 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(179,48,232,0.5)}
+body.day-18 .term pre{color:#d9adeb}

@@ -1,0 +1,6 @@
+/* DAY 16 — placeholder identity (hue 42). Change the --d-* colours, the ::before background and the decor in day/16/index.html. */
+body.day-16{--d-bg:#221c0b;--d-text:#efece7;--d-accent:#e4b544;--d-accent2:#e6dabc;--d-panel:rgba(23,18,8,0.9);--d-line:#675832}
+body.day-16::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(132,184,46,0.2),transparent 65%),linear-gradient(160deg,#130f06,#302712 50%,#130f06)}
+body.day-16 .btn{color:#10080b}
+body.day-16 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,179,48,0.5)}
+body.day-16 .term pre{color:#ebd9ad}

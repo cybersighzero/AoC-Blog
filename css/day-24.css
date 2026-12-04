@@ -1,0 +1,6 @@
+/* DAY 24 — placeholder identity (hue 28). Change the --d-* colours, the ::before background and the decor in day/24/index.html. */
+body.day-24{--d-bg:#22160b;--d-text:#efeae7;--d-accent:#e48d44;--d-accent2:#e6cfbc;--d-panel:rgba(23,15,8,0.9);--d-line:#674a32}
+body.day-24::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0,rgba(173,96,31,0.3),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(166,184,46,0.2),transparent 50%),linear-gradient(#130c06,#302012)}
+body.day-24 .btn{color:#10080b}
+body.day-24 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,133,48,0.5)}
+body.day-24 .term pre{color:#ebc9ad}

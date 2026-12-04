@@ -1,0 +1,6 @@
+/* DAY 4 — placeholder identity (hue 192). Change the --d-* colours, the ::before background and the decor in day/04/index.html. */
+body.day-04{--d-bg:#0b1e22;--d-text:#e7edef;--d-accent:#44c3e4;--d-accent2:#bcdde6;--d-panel:rgba(8,20,23,0.9);--d-line:#325c67}
+body.day-04::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(46,63,184,0.2),transparent 65%),linear-gradient(160deg,#061013,#122a30 50%,#061013)}
+body.day-04 .btn{color:#10080b}
+body.day-04 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,194,232,0.5)}
+body.day-04 .term pre{color:#addeeb}

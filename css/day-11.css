@@ -1,0 +1,6 @@
+/* DAY 11 — placeholder identity (hue 40). Change the --d-* colours, the ::before background and the decor in day/11/index.html. */
+body.day-11{--d-bg:#221b0b;--d-text:#efece7;--d-accent:#e4af44;--d-accent2:#e6d8bc;--d-panel:rgba(23,18,8,0.9);--d-line:#675532}
+body.day-11::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.03) 0 25%,transparent 0 50%) 0 0/56px 56px,radial-gradient(ellipse at 10% 100%,rgba(173,126,31,0.3),transparent 55%),linear-gradient(#130f06,#302612)}
+body.day-11 .btn{color:#10080b}
+body.day-11 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,171,48,0.5)}
+body.day-11 .term pre{color:#ebd6ad}

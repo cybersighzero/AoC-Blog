@@ -1,0 +1,6 @@
+/* DAY 17 — placeholder identity (hue 145). Change the --d-* colours, the ::before background and the decor in day/17/index.html. */
+body.day-17{--d-bg:#0b2215;--d-text:#e7efea;--d-accent:#44e487;--d-accent2:#bce6ce;--d-panel:rgba(8,23,14,0.9);--d-line:#326748}
+body.day-17::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.03) 0 25%,transparent 0 50%) 0 0/56px 56px,radial-gradient(ellipse at 10% 100%,rgba(31,173,90,0.3),transparent 55%),linear-gradient(#06130c,#12301f)}
+body.day-17 .btn{color:#10080b}
+body.day-17 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,232,125,0.5)}
+body.day-17 .term pre{color:#adebc7}

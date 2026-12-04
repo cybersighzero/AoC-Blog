@@ -1,0 +1,6 @@
+/* DAY 7 — placeholder identity (hue 210). Change the --d-* colours, the ::before background and the decor in day/07/index.html. */
+body.day-07{--d-bg:#0b1722;--d-text:#e7ebef;--d-accent:#4494e4;--d-accent2:#bcd1e6;--d-panel:rgba(8,15,23,0.9);--d-line:#324c67}
+body.day-07::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 10px,transparent 10px 24px),linear-gradient(#060d13,#122130)}
+body.day-07 .btn{color:#10080b}
+body.day-07 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,140,232,0.5)}
+body.day-07 .term pre{color:#adcceb}

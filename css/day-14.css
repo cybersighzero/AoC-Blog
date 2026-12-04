@@ -1,0 +1,6 @@
+/* DAY 14 — placeholder identity (hue 92). Change the --d-* colours, the ::before background and the decor in day/14/index.html. */
+body.day-14{--d-bg:#16220b;--d-text:#eaefe7;--d-accent:#8de444;--d-accent2:#cfe6bc;--d-panel:rgba(15,23,8,0.9);--d-line:#4a6732}
+body.day-14::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 120%,rgba(96,173,31,0.3),transparent 60%),radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(#0c1306,#203012)}
+body.day-14 .btn{color:#10080b}
+body.day-14 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(133,232,48,0.5)}
+body.day-14 .term pre{color:#c9ebad}

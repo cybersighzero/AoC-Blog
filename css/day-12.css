@@ -1,0 +1,6 @@
+/* DAY 12 — placeholder identity (hue 212). Change the --d-* colours, the ::before background and the decor in day/12/index.html. */
+body.day-12{--d-bg:#0b1622;--d-text:#e7eaef;--d-accent:#448de4;--d-accent2:#bccfe6;--d-panel:rgba(8,15,23,0.9);--d-line:#324a67}
+body.day-12::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0,rgba(31,96,173,0.3),transparent 55%),radial-gradient(ellipse at 90% 10%,rgba(75,46,184,0.2),transparent 50%),linear-gradient(#060c13,#122030)}
+body.day-12 .btn{color:#10080b}
+body.day-12 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,133,232,0.5)}
+body.day-12 .term pre{color:#adc9eb}

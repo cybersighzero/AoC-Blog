@@ -1,0 +1,6 @@
+/* DAY 5 — placeholder identity (hue 295). Change the --d-* colours, the ::before background and the decor in day/05/index.html. */
+body.day-05{--d-bg:#210b22;--d-text:#eee7ef;--d-accent:#d744e4;--d-accent2:#e2bce6;--d-panel:rgba(22,8,23,0.9);--d-line:#633267}
+body.day-05::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-conic-gradient(rgba(255,255,255,.03) 0 25%,transparent 0 50%) 0 0/56px 56px,radial-gradient(ellipse at 10% 100%,rgba(161,31,173,0.3),transparent 55%),linear-gradient(#120613,#2e1230)}
+body.day-05 .btn{color:#10080b}
+body.day-05 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(217,48,232,0.5)}
+body.day-05 .term pre{color:#e5adeb}

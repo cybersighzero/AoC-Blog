@@ -1,0 +1,6 @@
+/* DAY 15 — placeholder identity (hue 230). Change the --d-* colours, the ::before background and the decor in day/15/index.html. */
+body.day-15{--d-bg:#0b0f22;--d-text:#e7e8ef;--d-accent:#445ee4;--d-accent2:#bcc3e6;--d-panel:rgba(8,10,23,0.9);--d-line:#323b67}
+body.day-15::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 40px),radial-gradient(ellipse at 80% 0,rgba(31,54,173,0.3),transparent 55%),linear-gradient(#060813,#121730)}
+body.day-15 .btn{color:#10080b}
+body.day-15 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,79,232,0.5)}
+body.day-15 .term pre{color:#adb8eb}

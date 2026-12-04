@@ -1,0 +1,6 @@
+/* DAY 19 — placeholder identity (hue 60). Change the --d-* colours, the ::before background and the decor in day/19/index.html. */
+body.day-19{--d-bg:#22220b;--d-text:#efefe7;--d-accent:#e4e444;--d-accent2:#e6e6bc;--d-panel:rgba(23,23,8,0.9);--d-line:#676732}
+body.day-19::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 10px,transparent 10px 24px),linear-gradient(#131306,#303012)}
+body.day-19 .btn{color:#10080b}
+body.day-19 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,232,48,0.5)}
+body.day-19 .term pre{color:#ebebad}

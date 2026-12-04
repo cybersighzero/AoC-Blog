@@ -1,0 +1,6 @@
+/* DAY 21 — placeholder identity (hue 10). Change the --d-* colours, the ::before background and the decor in day/21/index.html. */
+body.day-21{--d-bg:#220f0b;--d-text:#efe8e7;--d-accent:#e45e44;--d-accent2:#e6c3bc;--d-panel:rgba(23,10,8,0.9);--d-line:#673b32}
+body.day-21::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 40px),radial-gradient(ellipse at 80% 0,rgba(173,54,31,0.3),transparent 55%),linear-gradient(#130806,#301712)}
+body.day-21 .btn{color:#10080b}
+body.day-21 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,79,48,0.5)}
+body.day-21 .term pre{color:#ebb8ad}

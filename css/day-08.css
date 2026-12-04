@@ -1,0 +1,6 @@
+/* DAY 8 — placeholder identity (hue 22). Change the --d-* colours, the ::before background and the decor in day/08/index.html. */
+body.day-08{--d-bg:#22140b;--d-text:#efeae7;--d-accent:#e48044;--d-accent2:#e6ccbc;--d-panel:rgba(23,13,8,0.9);--d-line:#674632}
+body.day-08::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 50% 120%,rgba(173,84,31,0.3),transparent 60%),radial-gradient(rgba(255,255,255,.06) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(#130b06,#301d12)}
+body.day-08 .btn{color:#10080b}
+body.day-08 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(232,117,48,0.5)}
+body.day-08 .term pre{color:#ebc4ad}

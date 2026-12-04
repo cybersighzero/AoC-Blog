@@ -1,0 +1,6 @@
+/* DAY 9 — placeholder identity (hue 125). Change the --d-* colours, the ::before background and the decor in day/09/index.html. */
+body.day-09{--d-bg:#0b220d;--d-text:#e7efe7;--d-accent:#44e451;--d-accent2:#bce6c0;--d-panel:rgba(8,23,9,0.9);--d-line:#326736}
+body.day-09::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 3px,transparent 3px 40px),radial-gradient(ellipse at 80% 0,rgba(31,173,43,0.3),transparent 55%),linear-gradient(#061307,#123015)}
+body.day-09 .btn{color:#10080b}
+body.day-09 .dhero h2{text-shadow:3px 3px 0 #000,0 0 22px rgba(48,232,64,0.5)}
+body.day-09 .term pre{color:#adebb3}
