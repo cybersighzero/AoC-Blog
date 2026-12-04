@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 03 — The Dead Log</title>
+<title>Day 03 — Phishing — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-03.css">
@@ -10,20 +10,34 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 02</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../02/">← Day 02</a><a class="pill" data-soft href="../04/">Day 04 →</a><span class="tickets"></span></header>
 <section class="dhero stack"><div><p class="label">CASE FILE 003 — DECEMBER 03</p>
-<h1>Day 03 — title tbd.</h1><h2>The logs know what you did.</h2><p class="sub">Placeholder. Something has changed in the network.</p></div>
+<h1>Phishing is persuasion.</h1><h2>Not hacking.</h2><p class="sub">No firewall was harmed. A busy, trusting human was.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/skeleton-santa.png" alt="" style="left:13%;bottom:18px;width:min(270px,50%);--r:-5deg;--z:7"><img class="decor float hide-m" src="../../assets/decor/gravestone.png" alt="" style="left:20%;bottom:34px;width:85px;--r:-17deg;--z:6"><img class="decor float hide-m" src="../../assets/decor/santa-hat.png" alt="" style="left:79%;bottom:2px;width:90px;--r:17deg;--z:8"><img class="decor " src="../../assets/decor/candy-cane.png" alt="" style="left:-2%;bottom:-15px;width:46px;--r:-20deg;--z:4"><img class="decor float hide-m" src="../../assets/decor/gravestone.png" alt="" style="left:1%;bottom:51px;width:134px;--r:4deg;--z:8"><img class="decor " src="../../assets/decor/santa-hat.png" alt="" style="left:1%;bottom:-20px;width:96px;--r:-16deg;--z:7"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:51%;top:-32px;width:29px;--t:8s;--d:.1s"><span class="hand" style="top:9%;left:16%;--r:10deg">this one bites ↓</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-4deg;top:1rem">a note to future me ⤴</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:2deg;top:2rem">(delete before publishing)</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-2deg">[screenshot 1]</div><div class="shot" style="--r:1deg">[screenshot 2]</div><div class="shot" style="--r:1deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:4deg;bottom:1rem">underline this twice ⤵</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>Today we are going to talk about PHISHING!</p>
+<p><b>Phishing is persuasion! NOT HACKING.</b></p>
+<span class="note r" style="--r:4deg;top:1rem">↤ persuasion, not hacking. write it on the wall.</span></section>
+<section><h3>Challenge overview</h3>
+<p>Phishing is a scam delivered electronically, usually by email, that tricks a person into doing something the attacker wants: clicking a link, typing a password, or approving a payment. The important word is person. Phishing does not defeat a firewall or crack any code. It defeats a busy, trusting human.</p>
+<p>That makes phishing a form of social engineering, the art of manipulating people instead of machines.</p>
+<p>Attackers create urgency paired with a tempting offer from an authority figure that the people are used to listen to.</p></section>
+<section><h3>What I learned</h3>
+<p>Now HOW to be safe?</p>
+<p>We check signs like actual email instead of just the Display Name, lookalike domains, links masked by buttons, signs of urgency and pressure, and lastly, generic greetings instead of your actual names.</p>
+<p>Always check the link first before you click it. You may even refer to a second channel you are familiar with.</p>
+<span class="note l" style="--r:-5deg;top:2rem">check the link. then check it again. ⤴</span></section>
+<section><h3>The investigation</h3>
+<p>Now, we go through the email every resident of Wareville went through to check for the signs that were proof enough that the mail was a social engineering attack.</p>
+<p>We go through McSkidy’s inbox and get the flag:</p>
+<p><b>THM{wareville_mcskidy_last_line_of_defense}</b>!!</p>
+<span class="note r" style="--r:5deg;bottom:1rem">McSkidy: last line of defence. no pressure.</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: McSkidy’s inbox, and the checklist of red flags below.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;red-flag checklist</div><pre>[ ] actual email address, not just the Display Name
+[ ] lookalike domains
+[ ] links masked by buttons
+[ ] signs of urgency and pressure
+[ ] generic greetings instead of your actual name</pre></div></section>
+<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-1.5deg">[screenshot 1]</div><div class="shot" style="--r:1.2deg">[screenshot 2]</div><div class="shot" style="--r:-.5deg">[the phishing email]</div></div></section>
 </article>
 <section class="gate"><h3>End of case file 003</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../04/">ENTER DAY 04</a><div class="gate-bar dn"><i></i></div></section></div></body></html>
