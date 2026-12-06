@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 06 — The Dead Log</title>
+<title>Day 06 — LLMs — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-06.css">
@@ -10,20 +10,72 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 05</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../05/">← Day 05</a><a class="pill" data-soft href="../07/">Day 07 →</a><span class="tickets"></span></header>
 <section class="dhero "><div><p class="label">CASE FILE 006 — DECEMBER 06</p>
-<h1>Day 06 — title tbd.</h1><h2>Something is wrong in Wareville.</h2><p class="sub">Placeholder. Write the day’s tagline here.</p></div>
+<h1>Not a single LLM helped write this.</h1><h2>Engrave it on my tombstone.</h2><p class="sub">Hundreds of perfect emails. One machine. Zero masochists.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/skeleton-santa.png" alt="" style="left:19%;bottom:0px;width:min(238px,50%);--r:2deg;--z:7"><img class="decor " src="../../assets/decor/skull.png" alt="" style="left:38%;bottom:-16px;width:87px;--r:24deg;--z:6"><img class="decor " src="../../assets/decor/santa-hat.png" alt="" style="left:55%;bottom:36px;width:81px;--r:-27deg;--z:3"><img class="decor " src="../../assets/decor/candy-cane.png" alt="" style="left:19%;bottom:65px;width:36px;--r:10deg;--z:3"><img class="decor " src="../../assets/decor/bone.png" alt="" style="left:1%;bottom:-20px;width:154px;--r:28deg;--z:7"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:20%;top:-76px;width:34px;--t:6s;--d:.1s"><span class="hand" style="top:7%;left:54%;--r:-6deg">← look closer</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:1deg;top:1rem">(delete before publishing)</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:2deg;top:2rem">(delete before publishing)</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:0deg">[screenshot 1]</div><div class="shot" style="--r:2deg">[screenshot 2]</div><div class="shot" style="--r:0deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:0deg;bottom:1rem">a note to future me ⤴</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>One thing is clear. So many emails COULD NOT have been written manually, adhering to people’s names, JDs, YADA YADA YADA. It is just not possible for the number of receivers. Unless you are a masochist.</p>
+<p>Today we are going to be talking about LLMs! (and no this BLOG itself is handwritten and NOT A SINGLE LLM HELPED ME WRITE IT. ENGRAVE IT ON MY TOMBSTONE.)</p>
+<p>And we are going to be also talking about the use of an LLM for security research and email analysis.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ 100% handwritten. engrave it. i said engrave it.</span></section>
+<section><h3>Meet ELF</h3>
+<p>So, lets launch the AI Agent!!</p>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-06/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-06/shot-01.png" alt="The AI agent, ready and waiting" loading="lazy"></a><figcaption>The AI agent, ready and waiting</figcaption></figure>
+<p>This is the ELF agent. (Everyday Language Friend) It runs on the same large language model technology that generated the Wareville phishing campaign.</p>
+<p>In the SOC hall, the alerts are stacking up.</p>
+<p>The question still stands after all! HOW did that email fool everyone?</p>
+<p>Todsy we shall find that out!</p></section>
+<section><h3>Challenge overview</h3>
+<p>We already know what happened: a single phishing campaign, with every email perfectly personalised by name, role, and manager, emptied the whole town in a morning.</p>
+<p>Writing one convincing email is hard enough.</p>
+<p>Writing hundreds of them, each perfectly personalised, all at once, is not something a person does. It is something a machine does. And that’s where are lovely, most dearest LLMs come in.</p></section>
+<section><h3>What I learned</h3>
+<p>Lets talk about autocorrect. It makes an educated guess based on the previous word you just typed.</p>
+<p>LLMs work in the same way, but at a much, much, much larger scale. These models are trained on billions of sentences: which words tend to follow which other words, what a professional HR email sounds like, how a person signs off a company-wide announcement, how your ex breaks up with you over a text message and a lot, lot more. (not to divert from the topic but every piece of information currently available online all help LLMs. yes even that not so casual text that you sent to your girlfriend; okay I am kidding. Or am i?)</p>
+<p>That is exactly how hundreds of emails were generated. Each word in the email was chosen because it was the most likely next word.</p>
+<p>The technical term for this is <b>Next-Token Prediction</b>! A token is roughly one word, though short common words sometimes share a token and longer words may be split into two or three.</p>
+<p>The model reads everything in the message so far, then picks the single most probable next token. It adds that token to the message, reads everything again, and picks the next one. It repeats this process until the email is complete.</p>
+<p>One step at a time. Over and over. That is the whole mechanism.</p>
+<p>Large language models are built on an architecture called the transformer that reads the whole input at once, instead of word by word.</p>
+<p>Every modern AI chatbot you have used is built on a transformer-based large language model.</p>
+<p>Let’s ask ELF something.</p>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-06/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-06/shot-02.png" alt="Asking ELF for an out-of-office message" loading="lazy"></a><figcaption>Asking ELF for an out-of-office message</figcaption></figure>
+<p>This is next-token prediction: producing text that matches the pattern of thousands of professional messages in its training data.</p>
+<p>There is a catch. Because the model is predicting probable text rather than looking up facts, it can produce something that sounds completely correct but is not: a phone number that does not exist, a company policy that was never written, a statistic from nowhere. Enter <b>HALLUCINATIONS</b>!!</p>
+<p>It is not a bug that can be fixed. It is a side-effect. Fluent and confident does not mean accurate. (applies to real life too btw)</p>
+<span class="note l" style="--r:-5deg;top:12rem">fluent and confident ≠ accurate. (applies to real life too)</span></section>
+<section><h3>The answers (round one)</h3>
+<p>And we have gotten the answer to our questions!!!</p>
+<p><b>What does an LLM predict at each step to generate its output?</b><br>next token</p>
+<p><b>What do we call it when an LLM produces something that sounds correct but is actually wrong?</b><br>hallucination</p>
+<p><b>Ask ELF: "How does next-token prediction work?" ELF ends its explanation with a specific phrase. What is it?</b></p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-06/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-06/shot-03.png" alt="ELF explains next-token prediction" loading="lazy"></a><figcaption>ELF explains next-token prediction</figcaption></figure>
+<p>“one token at a time” (don’t ask me how effing long that took. OMG.)</p></section>
+<section><h3>Enter AIDE</h3>
+<p>Now we are going to use ANOTHER LLM because one wasn’t enough. Its called AIDE (not an STD). it stands for AI Investigation and Detection Engine. It is trained to help us analyse threats, investigate incidents, and find vulnerabilities in Wareville. Let's use it to do two common security tasks: analyse an email and secure Wareville's harbour, the likely next target of attackers.</p>
+<p>Lets have AIDE analyse this email:</p>
+<figure class="evidence" style="--r:.8deg"><a href="../../assets/screens/day-06/shot-04.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-06/shot-04.png" alt="The email sample that sent Wareville into holidays" loading="lazy"></a><figcaption>The email sample that sent Wareville into holidays</figcaption></figure>
+<p>This is the response we get:</p>
+<p><b>ANALYSIS</b><br>This is a phishing email. Here's why:</p>
+<p><b>SENDER ADDRESS ISSUE</b><br>The sender claims to be "townhall@warevile.thm" but the real domain is "wareville.thm" - notice "warevile" is missing an 'l'. This is called typosquatting, which is when attackers register or spoof domain names that look almost identical to legitimate ones to trick people into trusting them.</p>
+<p><b>OTHER RED FLAGS</b><br>The email uses urgency ("before this Friday") and an attractive offer (paid time off) to pressure you into clicking quickly without thinking. The link goes to a different domain entirely (tbfc-holiday-2026.thm), which legitimate HR wouldn't do.</p>
+<p><b>RECOMMENDATION</b><br>Never click links in unexpected emails. Instead, go directly to the official website or contact HR through a known phone number to verify any offers.</p>
+<p>LLMs are exceptional at detecting phishing emails.</p>
+<p>LLMs are also great at research and topic summarisation (you will need both on your cyber job very often)</p>
+<p>Using AIDE we also help secure the harbour and get the flag: <b>THM{lighthouse_secured!}</b></p>
+<p>AIDE is honestly pretty ssickk!!</p>
+<span class="note r" style="--r:6deg;bottom:4rem">warevile ≠ wareville. count the l’s.</span></section>
+<section><h3>The answers (round two)</h3>
+<p>We have gotten the answers to our questions now!!</p>
+<p><b>Follow the steps in the LLM for Email Analysis section. What suspicious URL did AIDE highlight in the email?</b><br>https://tbfc-holiday-2026.thm/confirm</p>
+<p><b>The AIDE confirmed the sender email is suspicious. What attack has been used to make the sender look trusted?</b><br>Typosquatting</p>
+<p><b>Follow the steps in the LLM for Security Research section and dig deeper. What flag did you get after learning how to secure the lighthouse sensor? Answer Format: THM{___________________}</b><br>THM{lighthouse_secured!}</p>
+<p>And we have completed day06 as well!!!</p></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: the ELF agent (Everyday Language Friend) and AIDE (AI Investigation and Detection Engine).</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;two llms walk into a SOC</div><pre>ELF   Write a short out-of-office message for the Christmas period.
+ELF   How does next-token prediction work?
+AIDE  analyse this email  -> typosquatting (warevile.thm)
+AIDE  secure the harbour  -> lighthouse sensor</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 006</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../07/">ENTER DAY 07</a><div class="gate-bar dn"><i></i></div></section></div></body></html>

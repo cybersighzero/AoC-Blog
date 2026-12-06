@@ -19,4 +19,4 @@ skeleton-santa-bloodrain.png, broken-umbrella.png (rough placeholder), hero-grav
 edit js/tickets.js (done = days finished, ticketsHave/ticketsTotal = room tickets). Updates the tombstones and the nav ticket counter.
 
 ## Days 03-24
-placeholder pages (own colour theme css/day-NN.css, randomised decor in day/NN/index.html). Replace the placeholder article inside <article> when you write each day.
+placeholder pages (own colour theme css/day-NN.css, randomised decor in day/NN/index.html). Replace the placeholder article inside `<article>` when you write each day.
