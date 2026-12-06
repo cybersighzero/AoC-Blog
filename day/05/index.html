@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 05 — The Dead Log</title>
+<title>Day 05 — OSINT — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-05.css">
@@ -10,20 +10,60 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 04</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../04/">← Day 04</a><a class="pill" data-soft href="../06/">Day 06 →</a><span class="tickets"></span></header>
 <section class="dhero flip"><div><p class="label">CASE FILE 005 — DECEMBER 05</p>
-<h1>Day 05 — title tbd.</h1><h2>Nobody is out of office anymore.</h2><p class="sub">Placeholder. The evidence is piling up.</p></div>
+<h1>Nothing was stolen.</h1><h2>Nothing needed to be stolen.</h2><p class="sub">The townies simply handed everything over, one page and one post at a time.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/tree.png" alt="" style="left:54%;bottom:16px;width:min(266px,50%);--r:2deg;--z:7"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:40%;bottom:22px;width:132px;--r:7deg;--z:7"><img class="decor " src="../../assets/decor/santa-hat.png" alt="" style="left:55%;bottom:-18px;width:120px;--r:15deg;--z:6"><img class="decor " src="../../assets/decor/candy-cane.png" alt="" style="left:27%;bottom:43px;width:53px;--r:-20deg;--z:8"><img class="decor " src="../../assets/decor/skull.png" alt="" style="left:79%;bottom:-13px;width:90px;--r:-12deg;--z:7"><img class="decor float hide-m" src="../../assets/decor/skull.png" alt="" style="left:21%;bottom:14px;width:63px;--r:23deg;--z:9"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:66%;top:-34px;width:29px;--t:7s;--d:.1s"><span class="hand" style="top:1%;left:39%;--r:2deg">(write something here)</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-2deg;top:1rem">◂ placeholder margin note</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:6deg;top:2rem">(delete before publishing)</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-2deg">[screenshot 1]</div><div class="shot" style="--r:-2deg">[screenshot 2]</div><div class="shot" style="--r:2deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:-1deg;bottom:1rem">◂ placeholder margin note</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>Something about that phishing email screams that it is not just a generic scam. Every single person in Wareville got one, and every single one was different. Every resident clicked because every email felt like it was specifically meant for THEM.</p>
+<p>Today we are going to learn OSINT!!!</p>
+<p>Nothing was stolen. Nothing needed to be stolen. The townies simply handed everything over, one page and one post at a time, and nobody noticed.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ nobody was hacked. everybody was read.</span></section>
+<section><h3>Challenge overview</h3>
+<p>So, today. We are going to be gathering information on Wareville the way an attacker would.</p>
+<p>Oftentimes, hacking comes later, and sometimes it never comes at all. An attacker’s first move is usually to sit and read, because there is an astonishing amount of information about people and organisations sitting in plain sight, free to anyone who bothers to look.</p>
+<p>OSINT stands for Open Source Intelligence aka publicly available information.</p></section>
+<section><h3>The Wareville Gazette</h3>
+<p>Now we look at http://10.48.188.231/ the public website for the newspaper: The Wareville Gazette.</p>
+<p>Lets have a look around.</p>
+<p>In the Our Team page we find this</p>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-05/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-05/shot-01.png" alt="The Gazette’s Our Team page: names, roles and emails" loading="lazy"></a><figcaption>The Gazette’s Our Team page: names, roles and emails</figcaption></figure>
+<p>Once you know that Wareville emails look like firstname.lastname@gazette.thm, you can reach anyone in the building without ever needing to be told their address.</p>
+<span class="note l" style="--r:-5deg;top:6rem">firstname.lastname@ ⤴ that’s the whole pattern</span></section>
+<section><h3>robots.txt</h3>
+<p>Most sites have a file called robots.txt sitting at the root of the site. It is a polite note to search engines like Google, listing the pages the site owner would rather not have appear in search results. Two things to know about it. First, it is public, and you can read it just by visiting it. Second, "please don't index this" is not the same as "you can't go here". It is a note asking search engines to look away, and nothing more.</p>
+<figure class="evidence" style="--r:.8deg"><a href="../../assets/screens/day-05/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-05/shot-02.png" alt="robots.txt: Disallow /archive/" loading="lazy"></a><figcaption>robots.txt: Disallow /archive/</figcaption></figure>
+<p>Disallow doesn’t mean we cant go there. So lets check it out.</p>
+<p>The page loads perfectly. It was never hidden; it was just never linked, and someone assumed that was enough.</p></section>
+<section><h3>Metadata</h3>
+<p>Every file quietly records information about itself, called metadata. A photo remembers the camera that took it, the date, and sometimes the exact GPS location. A document remembers the program that made it and, very often, the account name of the person who wrote it. None of this shows on screen when you open the file. It is written automatically, and almost nobody publishing a file knows it is in there.</p>
+<p>We are going to use exiftool to find all the information about it.</p>
+<p>The Author says: <b>jfrostwood</b>.</p>
+<span class="note r" style="--r:6deg;bottom:1rem">the document told on its author.</span></section>
+<section><h3>Following the username</h3>
+<p>Hardly anyone invents a fresh username for every website they join. Comfort makes people use the same usernames over and over again across social media, forums, gaming accounts and even work system.</p>
+<p>So jfrostwood becomes our lead!</p>
+<p>There are tools to find who is using which username and where, like: WhatsMyName and Sherlock</p>
+<p>From the website we know that that is:</p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-05/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-05/shot-03.png" alt="The staff bio that matches jfrostwood: Jamie Frostwood" loading="lazy"></a><figcaption>The staff bio that matches jfrostwood: Jamie Frostwood</figcaption></figure></section>
+<section><h3>The answers</h3>
+<p>We have found the answers to the questions above que the popsicles!!</p>
+<p><b>What is the name of the file that tells search engines which pages to skip?</b><br>robots.txt</p>
+<p><b>Which username is stored in the report's metadata?</b><br>jfrostwood</p>
+<p><b>Which member of Gazette staff does that username belong to?</b><br>Jamie Frostwood</p></section>
+<section><h3>What I learned</h3>
+<p><b>What did the town give away? Everything.</b></p>
+<p>Nobody in Wareville did anything reckless. The Gazette published a staff page because THAT’S WHAT NEWSPAPES DO!</p>
+<p>The /archive was disallowed to appear in search engines but that is just not enough.</p>
+<p>Some guy used the same username on different websites because COMFORT IS IMPORTANT. Because remembering and conjuring up usernames are… well, tedious!</p>
+<p>Together, they easy the work of hackers.</p>
+<p>This is the reason why OSINT is different from the rest of the vulnerabilities. The only real defense is knowing what you are putting out in the first place, stripping the details out of files before publishing them, and treating anything posted online as out of your hands the moment it goes up.</p>
+<span class="note l" style="--r:-4deg;top:5rem">anything posted online is out of your hands ⤴</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: a browser, robots.txt, exiftool, WhatsMyName and Sherlock.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;osint — the way an attacker would</div><pre>http://10.48.188.231/             the Wareville Gazette
+  Our Team page                   firstname.lastname@gazette.thm
+  robots.txt                      Disallow: /archive/
+exiftool &lt;file&gt;                   Author: jfrostwood
+WhatsMyName / Sherlock            where else is jfrostwood?</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 005</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../06/">ENTER DAY 06</a><div class="gate-bar dn"><i></i></div></section></div></body></html>

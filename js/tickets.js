@@ -1,5 +1,5 @@
 /* EDIT THESE as you go. done = days completed (tombstones), ticketsHave/Total = your TryHackMe room tickets. */
-window.AOC=window.AOC||{done:4,ticketsHave:4,ticketsTotal:44};
+window.AOC=window.AOC||{done:5,ticketsHave:5,ticketsTotal:44};
 window.renderTickets=()=>{
   const {ticketsHave:h,ticketsTotal:t}=AOC;
   document.querySelectorAll('.tickets').forEach(el=>{
