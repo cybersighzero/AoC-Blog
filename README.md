@@ -11,3 +11,12 @@ top/left/right/bottom/width and --r (rotation), --z, --d (fade-in delay), --t (a
 
 ## New day
 copy day/02/ -> day/03/, add css/day-03.css, set body data-next/data-next-bg/data-next-label on day 02 and the nav link.
+
+## Extras
+skeleton-santa-bloodrain.png, broken-umbrella.png (rough placeholder), hero-graveyard.png (landing hero), hero-graveyard-bloodrain.png (Day 01 hero).
+
+## Progress
+edit js/tickets.js (done = days finished, ticketsHave/ticketsTotal = room tickets). Updates the tombstones and the nav ticket counter.
+
+## Days 03-24
+placeholder pages (own colour theme css/day-NN.css, randomised decor in day/NN/index.html). Replace the placeholder article inside <article> when you write each day.

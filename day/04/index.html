@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 04 — The Dead Log</title>
+<title>Day 04 — Linux Inventory — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-04.css">
@@ -10,20 +10,52 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 03</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../03/">← Day 03</a><a class="pill" data-soft href="../05/">Day 05 →</a><span class="tickets"></span></header>
 <section class="dhero "><div><p class="label">CASE FILE 004 — DECEMBER 04</p>
-<h1>Day 04 — title tbd.</h1><h2>Another day, another incident.</h2><p class="sub">Placeholder. Nobody’s answering the phone.</p></div>
+<h1>The least glamorous job in cybersecurity.</h1><h2>An inventory.</h2><p class="sub">Know what’s plugged in, what’s running, and what can be weaponized.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/hero-graveyard.png" alt="" style="left:-7%;bottom:-18px;width:114%;--z:6"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:69%;top:-50px;width:27px;--t:6s;--d:.5s"><span class="hand" style="top:3%;left:31%;--r:-4deg">evidence bag #</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-2deg;top:1rem">why is this warm? ⤶</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:-2deg;top:2rem">a note to future me ⤴</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-1deg">[screenshot 1]</div><div class="shot" style="--r:1deg">[screenshot 2]</div><div class="shot" style="--r:0deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:2deg;bottom:1rem">◂ placeholder margin note</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>Today we are going to be doing the least glamorous job in cybersecurity: an inventory. If we are going to defend this town alone, we need to know exactly what is plugged in, what’s running, and what can be weaponized.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ spreadsheets, but make it Linux.</span></section>
+<section><h3>Challenge overview</h3>
+<p>Today we are going to be learning some Linux commands:</p>
+<ul><li><b>Pwd</b> – stands for print working directory and it tells u exactly where u currently are in the file system</li>
+<li><b>ls</b> – lists the contents of a directory (variations: ls -l gives you a more detailed view (permissions, size, last modified date), and ls -a shows hidden files too (anything starting with a dot). You'll see both used a lot as you get more comfortable.ls -l and ls -a)</li></ul>
+<p>with this we find, one single file: <code>notes.txt</code></p></section>
+<section><h3>Wait, I Know You</h3>
+<ul><li><b>whoami</b> – tells you which youre currently logged in as.</li>
+<li><b>Hostname</b> – does the same thing but for the machine.</li></ul>
+<p>so, mcskidy@ECTO1-WEB:~$ in this the first half is the current user and the rest of the half is the name of the machine you are on</p>
+<ul><li><b>uptime</b> - it tells you how long the system has been running since it last booted, plus how many users are logged in and how busy it is. Add -p for a prettier version</li></ul>
+<p>our current machine has been running for 397 days, 18 hours, 35 minutes!</p>
+<span class="note l" style="--r:-5deg;top:3rem">397 days. nobody rebooted. nobody.</span></section>
+<section><h3>The Old Note</h3>
+<ul><li><b>cat</b> – with this we can see whats inside that text file. It stands for “concatenate” and it prints the entire contents of a file straight to your terminal. This works for a short file. For longer ones, we can use <code>less</code></li></ul>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-04/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-04/shot-01.png" alt="cat notes.txt — the dev notes" loading="lazy"></a><figcaption>cat notes.txt — the dev notes</figcaption></figure>
+<p>Turns out this is our own project that we started and completely forgot about.</p>
+<span class="note r" style="--r:6deg;bottom:3rem">TODO: add guardrails ← oh no</span></section>
+<section><h3>A Quick System Check</h3>
+<ul><li>Now for a quick health check we will use - <code>lsb_release</code> - it prints details about the specific Linux distribution installed, useful for quickly checking what you're working with. The -a flag just means "show all available info".</li>
+<li><b>free</b> – it shows memory usage (RAM) (Add -h ("human-readable") to get friendly units like MB and GB instead)</li>
+<li><b>df</b> – it shows disk usage (Add -h ("human-readable") to get friendly units like MB and GB instead)</li></ul>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-04/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-04/shot-02.png" alt="free -h and df -h" loading="lazy"></a><figcaption>free -h and df -h</figcaption></figure>
+<ul><li><b>systemctl status &lt;service&gt;</b> – shows you whether a specific background service is running, and since when. If the output drops you into a scrollable view instead of returning straight to your prompt, press q to get back out. Running the command with no parameters will display the overall runtime status of the system.</li></ul></section>
+<section><h3>Finding the Ghost</h3>
+<ul><li><b>cd</b> – stands for “change directory” which moves you into a different folder. Apache's default web content lives under <code>/var/www/</code> and that's the natural place to start looking for whatever this server is actually running.</li></ul>
+<p>in /var/www/ecto1 we find a bash script file – <code>call-ecto1.sh</code> they are denoted in green on certain terminals and have the execute permission set.</p>
+<ul><li>he pipe character | is used to combine two or more commands and, in this way, the output of the first command acts as the input to the second command, and then the output from that command goes to the next command, and so on. In this case, you will pipe the output of cat as input for less so that you can scroll up or down using the arrow keys. To exit, press q.</li></ul>
+<p>in the script file we find: <b>THM{m3rry_chr1stm4s_mcsk1dy}</b>!!</p></section>
+<section><h3>Commands &amp; tools</h3>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;mcskidy@ECTO1-WEB: ~</div><pre>pwd
+ls    ls -l    ls -a
+whoami
+hostname
+uptime    uptime -p
+cat notes.txt    less
+lsb_release -a
+free -h
+df -h
+systemctl status &lt;service&gt;
+cd /var/www/ecto1
+cat call-ecto1.sh | less</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 004</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../05/">ENTER DAY 05</a><div class="gate-bar dn"><i></i></div></section></div></body></html>
