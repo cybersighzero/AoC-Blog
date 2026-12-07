@@ -1,25 +1,89 @@
-### very scattered I am sorry
+# Notes to self
 
+Dev notes for **THE DEAD LOG**, a static site with no build step. Everything below is how to run it, add days, tweak decorations and update progress.
 
-# THE DEAD LOG — static site.
+## Contents
 
-Serve over http (e.g. `python3 -m http.server`) and open /
-Current day pages live at /day/01/ and /day/02/.
+- [Running locally](#running-locally)
+- [Adding a new day](#adding-a-new-day)
+- [Writing a day](#writing-a-day)
+- [Updating progress](#updating-progress)
+- [Decorations](#decorations)
+- [Position, tilt and animation](#position-tilt-and-animation)
+- [Extra assets](#extra-assets)
+
+---
+
+## Running locally
+
+Serve the folder over HTTP and open `/`:
+
+```bash
+python3 -m http.server
+```
+
+Day pages live at `/day/01/`, `/day/02/` and so on.
+
+## Adding a new day
+
+1. Copy `day/02/` to `day/03/`.
+2. Add `css/day-03.css` for the day's colour theme.
+3. On the **previous** day's page (Day 02), set these attributes on `<body>`:
+   - `data-next`
+   - `data-next-bg`
+   - `data-next-label`
+4. Update the nav link on the previous day's page so it points to the new day.
+
+## Writing a day
+
+Days 03-24 already exist as **placeholder pages**. Each has:
+
+- its own colour theme in `css/day-NN.css`
+- randomised decor set up in `day/NN/index.html`
+
+When you write a day, replace the placeholder article inside `<article>` and leave the rest as it is.
+
+## Updating progress
+
+Edit `js/tickets.js`:
+
+| Variable | Meaning |
+| --- | --- |
+| `done` | Days finished |
+| `ticketsHave` | Room tickets collected so far |
+| `ticketsTotal` | Total room tickets available |
+
+This updates the tombstones on the landing page and the ticket counter in the nav.
 
 ## Decorations
-every one is an <img class="decor"> using a file in assets/decor/ — overwrite the file (same name) or change src.
 
-## Position/tilt are inline
-top/left/right/bottom/width and --r (rotation), --z, --d (fade-in delay), --t (animation speed).
+Every decoration is an `<img class="decor">` that uses a file in `assets/decor/`.
 
-## New day
-copy day/02/ -> day/03/, add css/day-03.css, set body data-next/data-next-bg/data-next-label on day 02 and the nav link.
+To change one, either:
 
-## Extras
-skeleton-santa-bloodrain.png, broken-umbrella.png (rough placeholder), hero-graveyard.png (landing hero), hero-graveyard-bloodrain.png (Day 01 hero).
+- overwrite the file in `assets/decor/` (keep the same name), or
+- change the `src` on the `<img>`.
 
-## Progress
-edit js/tickets.js (done = days finished, ticketsHave/ticketsTotal = room tickets). Updates the tombstones and the nav ticket counter.
+## Position, tilt and animation
 
-## Days 03-24
-placeholder pages (own colour theme css/day-NN.css, randomised decor in day/NN/index.html). Replace the placeholder article inside `<article>` when you write each day.
+Positioning is **inline** on each decoration. Use these:
+
+| Property | Controls |
+| --- | --- |
+| `top` / `left` / `right` / `bottom` | Position |
+| `width` | Size |
+| `--r` | Rotation (tilt) |
+| `--z` | Stacking order (z-index) |
+| `--d` | Fade-in delay |
+| `--t` | Animation speed |
+
+## Extra assets
+
+Images that aren't part of the standard decor set:
+
+| File | Notes |
+| --- | --- |
+| `skeleton-santa-bloodrain.png` | Skeleton Santa, blood-rain variant |
+| `broken-umbrella.png` | Rough placeholder |
+| `hero-graveyard.png` | Landing page hero |
+| `hero-graveyard-bloodrain.png` | Day 01 hero |
