@@ -1,22 +1,70 @@
-# THE DEAD LOG — static site.
+# 💀 THE DEAD LOG
 
-Serve over http (e.g. `python3 -m http.server`) and open /
-Current day pages live at /day/01/ and /day/02/.
+**My on-call log for TryHackMe's [Advent of Cyber 2026](https://tryhackme.com/adventofcyber26).**
 
-## Decorations
-every one is an <img class="decor"> using a file in assets/decor/ — overwrite the file (same name) or change src.
+24 days. 24 challenges. One empty town called Wareville, and one person who stayed.
 
-## Position/tilt are inline
-top/left/right/bottom/width and --r (rotation), --z, --d (fade-in delay), --t (animation speed).
+🔗 **Live site:** [aocblog.vercel.app](https://aocblog.vercel.app)
 
-## New day
-copy day/02/ -> day/03/, add css/day-03.css, set body data-next/data-next-bg/data-next-label on day 02 and the nav link.
+> Unofficial fan blog. Not affiliated with TryHackMe. Go play the rooms at [tryhackme.com](https://tryhackme.com).
 
-## Extras
-skeleton-santa-bloodrain.png, broken-umbrella.png (rough placeholder), hero-graveyard.png (landing hero), hero-graveyard-bloodrain.png (Day 01 hero).
+---
 
-## Progress
-edit js/tickets.js (done = days finished, ticketsHave/ticketsTotal = room tickets). Updates the tombstones and the nav ticket counter.
+## What is this?
 
-## Days 03-24
-placeholder pages (own colour theme css/day-NN.css, randomised decor in day/NN/index.html). Replace the placeholder article inside `<article>` when you write each day.
+Everyone in Wareville took December off. I didn't.
+
+Advent of Cyber is TryHackMe's free, beginner-friendly cyber security event: a new hands-on room unlocks every day from **1 to 24 December 2026 at 4PM GMT**. This blog is my daily write-up of each room, wrapped in a spooky-Christmas graveyard theme.
+
+- 📅 One page per day, from Day 01 to Day 24
+- 🪦 A landing page "graveyard" where every day is a tombstone
+- 🎟️ A ticket counter that tracks how many rooms I've finished
+- 🎄 A different colour theme and set of decorations for each day
+
+## Preview
+
+![The Dead Log landing page](assets/preview.png)
+
+## Run it locally
+
+It's a plain static site: no framework, no build step, no dependencies. Just serve the folder over HTTP.
+
+```bash
+git clone https://github.com/cybersighzero/AoC-Blog.git
+cd AoC-Blog
+python3 -m http.server
+```
+
+Then open <http://localhost:8000>. Day pages live at `/day/01/`, `/day/02/` and so on. (no IDOR, really sorry fam(˃̣̣̥ᯅ˂̣̣̥))
+
+> Opening `index.html` directly with `file://` can break paths and scripts, so use a local server.
+
+## Project structure
+
+```
+AoC-Blog/
+├── index.html      # landing page (the graveyard)
+├── day/            # one folder per day: day/01/, day/02/, ... day/24/
+├── css/            # shared styles + one theme file per day (day-NN.css)
+├── js/             # site scripts, including tickets.js (progress tracking)
+├── assets/         # images, including assets/decor/ for decorations
+├── README.md
+└── notestoself.md  # my original dev notes (how to add days, tweak decor, etc.)
+```
+
+## Deployment
+
+Hosted on [Vercel](https://aocblog.vercel.app) as a static site. Pushing to `main` redeploys it.
+
+## Notes to self
+
+The nitty-gritty of how this site works (adding a new day, changing decorations, updating progress) lives in [`notestoself.md`](./notestoself.md).
+
+## Credits
+
+- **Advent of Cyber 2026** by [TryHackMe](https://tryhackme.com). All room content and challenges belong to them.
+- Written and built by [@cybersighzero](https://github.com/cybersighzero).
+
+---
+
+*They all left y'all. Merry Christmas, indeed!!! (╥﹏╥)* 
