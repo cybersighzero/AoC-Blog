@@ -1,6 +1,6 @@
 # Notes to self
 
-Dev notes for **THE DEAD LOG**, a static site with no build step. Everything below is how to run it, add days, tweak decorations and update progress.
+Hella scattered Dev notes for **THE DEAD LOG**, a static site with no build step. Everything below is how to run it, add days, tweak decorations and update progress.
 
 ## Contents
 
