@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 08 — The Dead Log</title>
+<title>Day 08 — Hidden Doors — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-08.css">
@@ -10,20 +10,71 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 07</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../07/">← Day 07</a><a class="pill" data-soft href="../09/">Day 09 →</a><span class="tickets"></span></header>
 <section class="dhero "><div><p class="label">CASE FILE 008 — DECEMBER 08</p>
-<h1>Day 08 — title tbd.</h1><h2>The logs know what you did.</h2><p class="sub">Placeholder. Write the day’s tagline here.</p></div>
+<h1>They don’t kick down doors.</h1><h2>They find the one nobody locked.</h2><p class="sub">Gobuster, an unlabelled door, and a secret left in plain sight.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/hero-graveyard.png" alt="" style="left:-7%;bottom:-18px;width:114%;--z:6"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:22%;top:-78px;width:28px;--t:8s;--d:.6s"><span class="hand" style="top:8%;left:47%;--r:-7deg">(write something here)</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-5deg;top:1rem">why is this warm? ⤶</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:-4deg;top:2rem">why is this warm? ⤶</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:2deg">[screenshot 1]</div><div class="shot" style="--r:0deg">[screenshot 2]</div><div class="shot" style="--r:1deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:2deg;bottom:1rem">why is this warm? ⤶</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>So…</p>
+<p>These GET Bandits – Echo and Techo – have a certain pattern.</p>
+<p>They don’t kick down doors, they click around websites until they find the one door no one remembered to lock.</p>
+<p>Clicking around is honestly the most boring task but a lot of hackings happen just because one thinks “oh no one is going to be able to reach here; who is even going to reach here?”</p>
+<p>Their NEXT target looks like it’s THE WAREVILLE GAZETTE. That’s right. The town’s local newspaper is probably their next target. WHO WOULD HAVE THOUGHT? (this is sarcasm by the way… if it wasn’t clear… by my very sarcastic voice that echoes in your head as you read)</p>
+<p>Let’s check the website ourselves and see what the homepage is hiding!</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ “who is even going to reach here?” everyone. everyone is.</span></section>
+<section><h3>The unlabelled doors</h3>
+<p>You must already know that even though throwing everything altogether into a cabinet feels comfortable, sorting said cabinet is extremely helpful for you to later access it.</p>
+<p>A website works the same way behind the scenes. The homepage you see is just one file. Click "About Us" or "Contact," and you're really just opening a different folder on the same web server, the same way you'd open a different folder on your own computer.</p>
+<p>On a real filing cabinet, every folder usually gets a label. Web developers don't always label everything for the public to see.</p>
+<p>Imagine a school with hundreds of rooms. Most doors have a sign: "Library," "Cafeteria," "Gym." Somewhere in the building there's also a staff-only supply closet with no sign at all, because staff assume nobody but them would ever try that door. The room is still there. It still opens if you turn the handle. Nobody just labelled it for visitors.</p>
+<p>Websites have supply closets too: an admin login page, a folder of backup files, a settings file a developer forgot to delete. None of these are linked anywhere on the homepage, but the address still works if you type it in directly, the same way that closet door still opens if you try the handle.</p>
+<p>So how do we find a door with no sign?</p>
+<p>Well, you could always GUESS. Pages like /admin, /staff, /backup are veryyy common. That works, but it takes forever if you want to try a few thousand guesses.</p></section>
+<section><h3>Brute-forcing</h3>
+<p>This is the trick the GET Bandits use, and it has a name: <b>directory brute-forcing</b>. Instead of guessing one folder name at a time, you use a tool that automatically tries thousands of common names in seconds and tells you which ones exist.</p>
+<p>Most doors might not open. WHO CARES BECAUSE THERE WILL BE ONES THAT DO!</p>
+<p>This is a dictionary attack and it is exactly the kind of brute-forcing Gobuster does with a wordlist.</p>
+<p>There's also a slower, more stubborn method called pure brute-force. Picture a bike lock with a 4-digit combination. Instead of guessing likely codes, you try every single combination in order: 0000, 0001, 0002, all the way to 9999. It takes far longer, but it's guaranteed to work eventually, even if the real code was never on anyone's list of "likely" numbers.</p>
+<figure class="evidence" style="--r:-.7deg"><a href="../../assets/screens/day-08/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-01.png" alt="Dictionary attack vs pure brute-force" loading="lazy"></a><figcaption>Dictionary attack vs pure brute-force</figcaption></figure>
+<p>Therfore, save pure brute-force for when a dictionary attack comes up empty.</p>
+<span class="note l" style="--r:-5deg;top:14rem">dictionary = seconds. pure brute-force = days. choose wisely.</span></section>
+<section><h3>Enter Gobuster</h3>
+<p>Lets open http://10.48.134.22. There is no login page or an admin panel. But as we have learnt, just because the door doesn’t have a name, doesn’t mean it does not exist!</p>
+<p>To find the unnamed doors, we are going to use Gobuster!</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;gobuster</div><pre>gobuster dir -u http://10.48.134.22 -w /usr/share/wordlists/dirb/common.txt</pre></div>
+<p>Breaking that down in simple terms:</p>
+<ul><li><code>gobuster dir</code> – search for hidden folders and files</li>
+<li><code>-u http://10.48.134.22</code> – here's the website to check</li>
+<li><code>-w /usr/share/wordlists/dirb/common.txt</code> – here's the list of names to try</li></ul>
+<p>Gobuster runs down the list, trying each name in turn, and prints a result every time it gets a real answer back instead of "page not found." Here's what that looks like:</p>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-08/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-02.png" alt="Gobuster in directory enumeration mode" loading="lazy"></a><figcaption>Gobuster in directory enumeration mode</figcaption></figure>
+<p>Now, each result comes with a status code. As we learnt yesterday, these are codes that signify the Response given by the server.</p>
+<p><b>200</b> – OK (aka found it)<br><b>301</b> – Found it but it redirects somewhere else (worth a look)<br><b>403</b> – Found it but it is locked</p>
+<p>Lets visit /admin.</p>
+<p>It shows a login page that needs a password.</p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-08/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-03.png" alt="The Wareville Gazette staff login" loading="lazy"></a><figcaption>The Wareville Gazette staff login</figcaption></figure></section>
+<section><h3>Finding the key</h3>
+<p>Finding the door is only half the job. We still need the key. Run Gobuster again, but this time look specifically for exposed files rather than folders, since developers sometimes leave configuration files sitting in the open by mistake.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;gobuster, take two</div><pre>gobuster dir -u http://10.48.134.22 -w /usr/share/wordlists/dirb/common.txt -x env</pre></div>
+<figure class="evidence" style="--r:.8deg"><a href="../../assets/screens/day-08/shot-04.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-04.png" alt="Gobuster again, hunting for .env files" loading="lazy"></a><figcaption>Gobuster again, hunting for .env files</figcaption></figure>
+<p>The new config.env line only shows up now, with the -x env flag turned on, it’s a file, not a folder, so the first scan could never have found it.</p>
+<p>Lets visit http://10.48.134.22/config.env</p>
+<p>And voila!!! We found AN OPEN UNLABLED DOOR</p>
+<figure class="evidence" style="--r:-.9deg"><a href="../../assets/screens/day-08/shot-05.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-05.png" alt="config.env, sitting in the open" loading="lazy"></a><figcaption>config.env, sitting in the open</figcaption></figure>
+<p>That gives away a really big effing secret. This is a blasphemy!</p>
+<p>Let us try logging in with this on the /admin page</p>
+<p>And would you look at that. One open door lead us to another open door. Echo and Techo would have surely found this in no time.</p>
+<figure class="evidence" style="--r:.5deg"><a href="../../assets/screens/day-08/shot-06.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-08/shot-06.png" alt="The full chase: from homepage to hidden article" loading="lazy"></a><figcaption>The full chase: from homepage to hidden article</figcaption></figure>
+<span class="note r" style="--r:6deg;top:6rem">one open door led to another open door.</span></section>
+<section><h3>How real companies protect against this</h3>
+<p>The GET Bandits only got this far because a hidden page existed and nobody protected it. Real companies avoid this by:</p>
+<ul><li>Never relying on a page being "hidden" as protection. If it exists, someone will eventually find it.</li>
+<li>Putting a proper login in front of anything sensitive, like an admin panel, so finding the page isn't the same as getting in.</li>
+<li>Removing leftover config and backup files once they're no longer needed, instead of leaving them sitting in a public folder.</li>
+<li>Watch for this kind of scanning activity, since a real directory brute-force creates a recognisable pattern of rapid requests that a defender like McSkidy can spot.</li></ul>
+<span class="note l" style="--r:-4deg;top:5rem">hidden ≠ protected. write it on the door.</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: Gobuster, a browser, and the dirb common wordlist.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;the whole chase, in two commands</div><pre>gobuster dir -u http://10.48.134.22 -w /usr/share/wordlists/dirb/common.txt
+gobuster dir -u http://10.48.134.22 -w /usr/share/wordlists/dirb/common.txt -x env</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 008</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../09/">ENTER DAY 09</a><div class="gate-bar dn"><i></i></div></section></div></body></html>
