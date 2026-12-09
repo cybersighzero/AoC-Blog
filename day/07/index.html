@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 07 — The Dead Log</title>
+<title>Day 07 — How the Web Works — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-07.css">
@@ -10,20 +10,64 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 06</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../06/">← Day 06</a><a class="pill" data-soft href="../08/">Day 08 →</a><span class="tickets"></span></header>
 <section class="dhero stack"><div><p class="label">CASE FILE 007 — DECEMBER 07</p>
-<h1>Day 07 — title tbd.</h1><h2>The logs know what you did.</h2><p class="sub">Placeholder. The evidence is piling up.</p></div>
+<h1>Let’s not panic.</h1><h2>Just because we are home alone.</h2><p class="sub">That suspicious link, taken apart piece by piece.</p></div>
 <div class="dscene"><img class="decor float" src="../../assets/decor/skeleton-santa.png" alt="" style="left:34%;bottom:10px;width:min(201px,50%);--r:2deg;--z:7"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:42%;bottom:39px;width:98px;--r:1deg;--z:9"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:51%;bottom:10px;width:88px;--r:-18deg;--z:5"><img class="decor " src="../../assets/decor/santa-hat.png" alt="" style="left:23%;bottom:40px;width:92px;--r:27deg;--z:7"><img class="decor float hide-m" src="../../assets/decor/gravestone.png" alt="" style="left:11%;bottom:48px;width:128px;--r:14deg;--z:3"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:83%;top:-48px;width:22px;--t:8s;--d:.1s"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:88%;top:-32px;width:35px;--t:6s;--d:.4s"><span class="hand" style="top:1%;left:23%;--r:0deg">★ not in the manual</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:3deg;top:1rem">underline this twice ⤵</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:-1deg;top:2rem">underline this twice ⤵</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:-1deg">[screenshot 1]</div><div class="shot" style="--r:0deg">[screenshot 2]</div><div class="shot" style="--r:-1deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:3deg;bottom:1rem">why is this warm? ⤶</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>Let’s not panic just because we are home alone :)</p>
+<p>Today we are going to be focusing on that suspicious URL in the email sent to the thousands of users. We are going to take it apart, and dissect it and learn how the website really works.</p>
+<p>The email that tricked Wareville into leaving the town for "holidays" serves the dual purpose: to leave the town undefended and McSkidy home alone, and lure the town into clicking the link, <code>https://tbfc-holiday-2026.thm/confirm</code></p>
+<span class="note r" style="--r:4deg;top:1rem">↤ home alone. (not the fun kind.)</span></section>
+<section><h3>The saved copy</h3>
+<p>The attackers already disabled access there, but McSkidy was quick enough to save the copy in the TBFC office. Let's see what is inside.</p>
+<figure class="evidence" style="--r:-.8deg"><a href="../../assets/screens/day-07/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-07/shot-01.png" alt="The TBFC Holiday Gift Portal at /confirm" loading="lazy"></a><figcaption>The TBFC Holiday Gift Portal at /confirm</figcaption></figure>
+<p>This is what we see.</p>
+<span class="note l" style="--r:-5deg;top:9rem">“please enter your current system password” 🚩</span></section>
+<section><h3>How a page is built</h3>
+<p>A web browser builds the page by reading HTML, CSS, and JavaScript.</p>
+<p><b>HTML</b> (HyperText Markup Language): defines the structure of web pages: text blocks, buttons, images, and more.</p>
+<p><b>CSS</b> (Cascading Style Sheets): defines the style of HTML elements: colors, fonts, sizes, alignment, and backgrounds.</p>
+<p><b>JavaScript</b> is at the core of modern websties. Without it, sites are static: no animations, no pop-ups, no sounds and notifications, no interactivity.</p></section>
+<section><h3>Meet the GET Bandits</h3>
+<p>Now, lets meet the GET Bandits</p>
+<p>The GET Bandits, named for their deep specialty in web applications and cyber attacks, are a well-known duo of green Echo and red Techo who are surely behind the phishing email, the website, and the whole operation. Turns out, McSkidy heard about them, and even chatted with Echo some time ago, but what's their goal now? Let's continue investigating the website, and the answer will be there sooner or later.</p>
+<span class="note r" style="--r:6deg;bottom:1rem">Echo (green). Techo (red). write that down.</span></section>
+<section><h3>DNS: names to numbers</h3>
+<p>When we simply click a URL, our browser does a lot of work behind the scenes to make sure we are directed to the correct page.</p>
+<p>DNS is a protocol that translates human-readable labels (domain names) into numbers (IP Addresses)</p>
+<p>A computer only understands IP addresses, so DNS resolution is hella necessary.</p>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-07/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-07/shot-02.png" alt="A DNS lookup for tbfc-holiday-2026.thm" loading="lazy"></a><figcaption>A DNS lookup for tbfc-holiday-2026.thm</figcaption></figure></section>
+<section><h3>HTTP: request and response</h3>
+<p>This is an example of the Request and Response you get after you look up a website.</p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-07/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-07/shot-03.png" alt="An example HTTP request and response" loading="lazy"></a><figcaption>An example HTTP request and response</figcaption></figure>
+<p>Billions of websites worldwide follow the rules of HTTP (Hypertext Transfer Protocol). The whole process looks like this:</p>
+<ul><li>You open the URL, such as <code>https://tbfc-holiday-2026.thm/confirm</code></li>
+<li>Your browser resolves <code>tbfc-holiday-2026.thm</code> to <code>10.10.87.42</code> IP</li>
+<li>Your browser connects to the resolved IP address</li>
+<li>Your browser gets the page from the URL: <code>/confirm</code></li>
+<li>Your browser requests the page via the HTTP protocol</li>
+<li>The website responds to you with the web page content</li></ul>
+<p>https is just http but its secure version. The Request and Response works the same way but the data between the client and the server is encrypted.</p>
+<p>The following methods (with which one accesses a website) are very common:</p>
+<ul><li><b>GET</b>: Used when you simply open the page in a web browser</li>
+<li><b>POST</b>: Used when you log in, send a form, add a comment, etc.</li>
+<li><b>DELETE</b>: Used when you want to delete a comment, user, etc.</li>
+<li>there are obviously many more</li></ul>
+<p>User-Agent describes our browser and OS; Host is the domain name.</p>
+<p>In return, the server sends its own status code among other Headers. They include:</p>
+<p><b>200</b> means OK<br><b>404</b> means Not Found</p>
+<p>I am sure I don’t need to explain these any further</p>
+<span class="note l" style="--r:-4deg;top:24rem">200 = ok. 404 = not found. you’re welcome.</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: a web browser, and McSkidy’s saved copy of the portal.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;the request, and what came back</div><pre>GET /confirm HTTP/1.1
+Host: tbfc-holiday-2026.thm
+User-Agent: Mozilla/5.0
+Accept: text/html
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1842
+Set-Cookie: session=abc123; HttpOnly</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 007</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../08/">ENTER DAY 08</a><div class="gate-bar dn"><i></i></div></section></div></body></html>
