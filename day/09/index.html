@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 09 — The Dead Log</title>
+<title>Day 09 — IDOR — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-09.css">
@@ -10,20 +10,61 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 08</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../08/">← Day 08</a><a class="pill" data-soft href="../10/">Day 10 →</a><span class="tickets"></span></header>
 <section class="dhero flip"><div><p class="label">CASE FILE 009 — DECEMBER 09</p>
-<h1>Day 09 — title tbd.</h1><h2>Another day, another incident.</h2><p class="sub">Placeholder. Something has changed in the network.</p></div>
+<h1>Literally used 0 tools.</h1><h2>Sometimes you merely change numbers in the address bar.</h2><p class="sub">One keycard. Thousands of rooms. Nobody asked which one was yours.</p></div>
 <div class="dscene"><img class="decor " src="../../assets/decor/skeleton-santa.png" alt="" style="left:5%;bottom:-10px;width:min(217px,50%);--r:2deg;--z:7"><img class="decor " src="../../assets/decor/bone.png" alt="" style="left:50%;bottom:22px;width:102px;--r:-11deg;--z:7"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:33%;bottom:6px;width:97px;--r:28deg;--z:8"><img class="decor " src="../../assets/decor/candy-cane.png" alt="" style="left:1%;bottom:34px;width:54px;--r:26deg;--z:6"><img class="decor " src="../../assets/decor/skull.png" alt="" style="left:78%;bottom:-9px;width:89px;--r:7deg;--z:3"><img class="decor " src="../../assets/decor/gravestone.png" alt="" style="left:64%;bottom:24px;width:104px;--r:-8deg;--z:7"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:64%;top:-43px;width:26px;--t:4s;--d:.3s"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:31%;top:-38px;width:24px;--t:6s;--d:.0s"><span class="hand" style="top:7%;left:42%;--r:1deg">this one bites ↓</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-3deg;top:1rem">(delete before publishing)</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:1deg;top:2rem">a note to future me ⤴</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:2deg">[screenshot 1]</div><div class="shot" style="--r:1deg">[screenshot 2]</div><div class="shot" style="--r:1deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:-5deg;bottom:1rem">a note to future me ⤴</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>NOW, we know who we are dealing with. The GET Bandits.</p>
+<p>Now, the next question is how much damage they have already done</p>
+<p>The Gazette’s subscriber portal is what we should be most worried about because thousands of Wareville residents have accounts on it, with their names, addresses and payment details sitting inside. We have our own subscriber login, so let’s log in ourselves try the first thing they would have tried.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ thousands of accounts. one tiny number.</span></section>
+<section><h3>Analogy time: room 666</h3>
+<p>First! Analogy time.</p>
+<p>Picture you checking into a hotel and getting the key to your room number 666. The key should only work on room 666 but the little devil inside you has the curiosity of a cat and wonders if the key works for the other rooms. You feed the curiosity and find out that the key actually DOES work for the other rooms!</p>
+<p>Websites do this constantly.</p>
+<p>It is called <b>IDOR – INSECURE DIRECT OBJECT REFERENCE</b> (yes insecure just like your ex; ok jk)</p>
+<p>Websites keep your data in numbered slots, and they often put that number straight into the web address so the site knows which one to fetch. It becomes IDOR when the site fetches whatever number you ask for without ever checking if its yours or not. The number is right there in the address bar, and you are allowed to type anything you like in there.</p></section>
+<section><h3>Trying every door</h3>
+<p>Let’s sign in to The Wareville Gazette Subscriber Portal with our own credentials first.</p>
+<figure class="evidence" style="--r:-.7deg"><a href="../../assets/screens/day-09/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-09/shot-01.png" alt="Logged in as McSkidy: account.php?user_id=54" loading="lazy"></a><figcaption>Logged in as McSkidy: account.php?user_id=54</figcaption></figure>
+<p>As we can see in the address bar, there is a user ID: 54</p>
+<p>(PS: A web address carries instructions as well as a location. Everything before the <code>?</code> says which page you want; everything after it tells that page what to show. Each instruction is a name and a value joined by =, and that pairing is called a parameter. Here the name is user_id and the value is 54, which is McSkidy's slot number. The page is not showing her account because she signed in as herself; it is showing her account because the address says 54)</p>
+<p>Let’s try changing it and see if the key works for any other door here too.</p>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-09/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-09/shot-02.png" alt="Same session, user_id=12: someone else’s account" loading="lazy"></a><figcaption>Same session, user_id=12: someone else’s account</figcaption></figure>
+<p>I changed it to 12 and Callum, Callum, Callum… Oh, Callum</p>
+<p>Let’s try some more…</p>
+<p><b>1</b> – Wendell Barlowe – Head of Security btw; we found a flag too LOL <b>THM{n3v3r_ch3ck3d_th3_t1ck3t}</b>; what he says is interesting too:</p>
+<figure class="evidence" style="--r:-.6deg"><a href="../../assets/screens/day-09/shot-03.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-09/shot-03.png" alt="user_id=1: Wendell Barlowe, Head of Security" loading="lazy"></a><figcaption>user_id=1: Wendell Barlowe, Head of Security</figcaption></figure>
+<p>So, he too is aware of the phishing huh!</p>
+<p><b>24</b> – Dev Thorne<br><b>30</b> – Fenella Ferris<br><b>27</b> – Marta Considine<br><b>56</b> – I get no such account</p>
+<p>And so on… Every subscriber the Gazette has is sitting behind one of these numbers, and there is nothing stopping us.</p>
+<span class="note l" style="--r:-5deg;top:18rem">no hacking tools. just a keyboard and a bad idea.</span></section>
+<section><h3>Zero tools, one address bar</h3>
+<p>So I guess we don’t need login credentials after all. No one cares what room I enter and if I find their name, their address, their private account notes, all of it, sitting there for me to read.</p>
+<p>Literally used 0 tools by the way. (That’s how hacking works sometimes. Sometimes you don’t type <code>sudo apt install hollywood</code> and then <code>hollywood</code> to split yor screen into panes and stuff. Sometimes you merely change numbers in the address bar!)</p>
+<p>Trying every number in turn like this is called <b>enumeration</b>. A person can do it by hand for a few accounts, but an attacker would write a short script to request every number from 1 upwards and save whatever comes back. A site with fifty thousand subscribers can be emptied in a couple of minutes this way, which is exactly how real-world breaches of millions of customer records have happened.</p></section>
+<section><h3>Why does this happen?</h3>
+<p>Now, why does this happen?</p>
+<p>Two different checks need to happen when you ask a website for something, and they answer two different questions. <b>Authentication</b> asks "who are you?" and you answer it by logging in. <b>Authorisation</b> asks "are you allowed to have this specific thing?" and the site has to answer that one itself, every single time. The Wareville Gazette failed to ask the 2nd question, both when you accessed your account and someone else’s. You do not see it when you log in to your own account but it becomes crystal clear when you ask for something that is not yours, for example the Head of Security’s account, Wendell Barlowe.</p>
+<p>Just like a hotel and thousands of room sharing one keycard. Ain’t nobody gonna ask you to which room is your key. A staff member could be passing by and not give two damns because you have got the key.</p>
+<span class="note r" style="--r:6deg;bottom:2rem">authentication: who are you? authorisation: are you allowed?</span></section>
+<section><h3>The fixes that aren’t fixes</h3>
+<p>Now, when a dev finds out their site has an IDOR, the tempting fix is to disguise it.</p>
+<p>For example: Instead of user_id=54, the site sends user_id=NTQ=, which certainly looks like it means something.</p>
+<p>NTQ= is just the number 54 written in Base64, which is a way of rewriting data using a limited set of characters. It is a disguise, not a lock. Anything written in Base64 can be turned straight back with no password and no effort, either with the <code>base64 -d</code> command or by pasting it into the free web tool CyberChef.</p>
+<p>So, the attacker decodes and carries on like nothing!</p>
+<p>Another attempt, which applause by the way, is that instead of counting 1, 2, 3, the site gives every account a long random identifier, so there is no next number to guess. This DOES help… but only to a certain point because it most certainly is still not a fix. If an attacker gets hold of a valid identifier some other way, from a shared link or a forwarded email, the site will hand over that account just as happily as before. Guessing got harder. Asking did not.</p>
+<p><b>The only thing that actually closes an IDOR is the site checking, every single time, that the account you are asking for is yours before it sends anything back.</b> The check has to happen on the server, where you cannot touch it, because anything the browser is trusted to enforce can simply be ignored.</p>
+<span class="note l" style="--r:-4deg;top:8rem">base64 is a disguise, not a lock.</span></section>
+<section><h3>Saving Wareville</h3>
+<p>Now, if the portal was that easy… what about everything else in this town?</p>
+<p>How I be feeling saving Wareville btw:</p>
+<figure class="evidence" style="--r:.6deg"><a href="../../assets/screens/day-09/shot-04.jpg" target="_blank" rel="noopener"><img src="../../assets/screens/day-09/shot-04.jpg" alt="How I be feeling saving Wareville" loading="lazy"></a><figcaption>How I be feeling saving Wareville</figcaption></figure></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: a web browser (literally 0 tools). Plus <code>base64 -d</code> and CyberChef for the Base64 disguise.</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;idor, the whole toolkit</div><pre>account.php?user_id=54      your own account (McSkidy)
+account.php?user_id=12      not yours, and it opens anyway
+account.php?user_id=1       Head of Security
+echo NTQ= | base64 -d       54  (a disguise, not a lock)</pre></div></section>
 </article>
 <section class="gate"><h3>End of case file 009</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../10/">ENTER DAY 10</a><div class="gate-bar dn"><i></i></div></section></div></body></html>

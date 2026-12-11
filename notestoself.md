@@ -2,6 +2,8 @@
 
 Hella scattered Dev notes for **THE DEAD LOG**, a static site with no build step. Everything below is how to run it, add days, tweak decorations and update progress.
 
+### make it pretty later; ik it is hella scattered rn :')
+
 ## Contents
 
 - [Running locally](#running-locally)
