@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Day 10 — The Dead Log</title>
+<title>Day 10 — SQL Injection — The Dead Log</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=IM+Fell+English&family=Pirata+One&family=Special+Elite&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../css/base.css"><link rel="stylesheet" href="../../css/day-base.css">
 <link id="day-theme" rel="stylesheet" href="../../css/day-10.css">
@@ -10,20 +10,61 @@
 <div class="rise"><span>↑ keep scrolling up to go back to Day 09</span><div class="gate-bar up"><i></i></div></div>
 <header class="day-nav"><a class="logo" href="../../"><b>DEAD LOG</b></a><a class="pill" href="../../">⌂ Home</a><a class="pill" data-soft data-dir="-1" href="../09/">← Day 09</a><a class="pill" data-soft href="../11/">Day 11 →</a><span class="tickets"></span></header>
 <section class="dhero "><div><p class="label">CASE FILE 010 — DECEMBER 10</p>
-<h1>Day 10 — title tbd.</h1><h2>A different room entirely.</h2><p class="sub">Placeholder. Write the day’s tagline here.</p></div>
+<h1>No key. No password.</h1><h2>Time to sneak past the front door.</h2><p class="sub">One quote mark, dropped in the right place.</p></div>
 <div class="dscene"><img class="decor float" src="../../assets/decor/tree.png" alt="" style="left:8%;bottom:9px;width:min(269px,50%);--r:-7deg;--z:7"><img class="decor " src="../../assets/decor/skull.png" alt="" style="left:6%;bottom:1px;width:89px;--r:-10deg;--z:7"><img class="decor " src="../../assets/decor/skull.png" alt="" style="left:65%;bottom:70px;width:59px;--r:-7deg;--z:4"><img class="decor float hide-m" src="../../assets/decor/gravestone.png" alt="" style="left:9%;bottom:58px;width:110px;--r:2deg;--z:6"><img class="decor sway" src="../../assets/decor/ornament.png" alt="" style="left:12%;top:-69px;width:25px;--t:7s;--d:.6s"><span class="hand" style="top:4%;left:6%;--r:-7deg">← look closer</span></div></section>
 <article>
-<section><h3>Incident introduction</h3><p class="ph">[Placeholder — set the scene for today’s room, in your own words.]</p>
-<span class="note r" style="--r:-5deg;top:1rem">underline this twice ⤵</span></section>
-<section><h3>Challenge overview</h3><p class="ph">[Placeholder — what the room is about, objectives, anything for the record.]</p></section>
-<section><h3>What I learned</h3><p class="ph">[Placeholder — key takeaways and mistakes made.]</p>
-<span class="note l" style="--r:6deg;top:2rem">a note to future me ⤴</span></section>
-<section><h3>Commands &amp; tools</h3><p class="ph">[Placeholder — list the tools you used.]</p>
-<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;graveyard@dead-log: ~</div><pre>$ your-command --goes-here
-[placeholder output]
-$ _</pre></div></section>
-<section><h3>Screenshots &amp; evidence</h3><div class="shots"><div class="shot" style="--r:1deg">[screenshot 1]</div><div class="shot" style="--r:2deg">[screenshot 2]</div><div class="shot" style="--r:2deg">[screenshot 3]</div></div>
-<span class="note r" style="--r:-3deg;bottom:1rem">◂ placeholder margin note</span></section>
-<section><h3>Personal notes</h3><p class="ph">[Placeholder — observations, jokes, regrets.]</p></section>
+<section><h3>Incident introduction</h3>
+<p>It started with an email. A too-good-to-be-true holiday giveaway landed in every inbox in Wareville at once. The whole town packed their bags and left. Everyone except McSkidy. I think we have established that much by now. She has spent weeks holding the fort alone in the SOC hall.</p>
+<p>And, today, there is an alert flashing on her board. The Bandits' signature has surfaced again, this time against the Bank of Wareville Admin Portal: the same move they always open with, an authentication bypass that passes straight through the login page without a valid password. And they didn't just knock and leave. They got in, and they left a stash of their own files sitting on the dashboard behind that login.</p>
+<p>If the Bandits' files are there for the taking, we are going in after them the exact same way they did. No key. No password. Time to sneak past the front door.</p>
+<span class="note r" style="--r:4deg;top:1rem">↤ no key. no password. just vibes (and a quote mark).</span></section>
+<section><h3>What Is an Authentication Bypass?</h3>
+<p>Almost every serious application puts a login in front of the good stuff: admin panels, customer records, payment systems. That login is the front door, and an authentication bypass is any trick that gets an attacker through it without valid credentials. No stolen password, no leaked key, just a flaw that convinces the application you're already allowed in.</p>
+<p>It's one of the first things attackers reach for, because the payoff is so big. Slip past a single login and you often land straight in an admin account, with everything behind it laid bare. That's why broken authentication has earned its own place in the OWASP Top 10.</p>
+<p>There are many ways to open that door. A few being:</p>
+<ul><li><b>Default or weak credentials:</b> leftover accounts like admin / admin that nobody ever got around to changing.</li>
+<li><b>Logic flaws:</b> browsing straight to a page that forgets to check whether you logged in, or tampering with a value like <code>isAdmin=false</code> on its way to the server.</li>
+<li><b>Session and token tricks:</b> guessing, replaying, or forging the cookie or token the app uses to remember who you are.</li>
+<li><b>SQL injection:</b> feeding the login form input that rewrites the database query behind it, so the query approves you anyway. This is our focus today.</li></ul></section>
+<section><h3>What Is SQL Injection?</h3>
+<p>Most web apps store their data (usernames, passwords, account balances) inside a database. To talk to that database, they use a language called SQL (Structured Query Language).</p>
+<p>When you log in, the application usually takes what you typed and drops it straight into a SQL query. A typical login check looks something like this:</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;a normal login check</div><pre>SELECT * FROM users WHERE username = 'mcskidy' AND password = 'letmein';</pre></div>
+<p>If the database finds a matching row, you are in. it is as simple as that!</p>
+<p>Of course that is no trouble. The trouble actually starts when the app trusts your input a little too much and doesn’t sanitise what you type. By santising I mean, clean and check your input so it can’t be treated as code. You can literally smuggle your own SQL into those fields and rewrite what the query actually does in that case by the way.</p>
+<p><b>That’s SQL Injection.</b></p>
+<p>It is one of the most common and the most damaging web vulnerabilities around. It’s capable of leaking whole databases, or handing over accounts that were never yours.</p>
+<p>When the query is changed from</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;before</div><pre>SELECT * FROM users WHERE username = 'mcskidy' AND password = 'letmein';</pre></div>
+<p>into this:</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;after</div><pre>SELECT * FROM users WHERE username = '' OR 1=1 -- ' AND password = '';</pre></div>
+<p>Let’s dissect piece by piece what we are actually doing:</p>
+<ul><li><code>username = ''</code>: the opening ' we typed closes off the username early, leaving it empty.</li>
+<li><code>OR 1=1</code>: the important bit. 1=1 is always true (a tautology), and joining it with OR makes the whole condition true regardless of the username or password.</li>
+<li><code>-- ' AND password = ''</code>: the -- starts a SQL comment, so the database throws away everything after it, the password check included.</li></ul>
+<p>So instead of "find the user whose username and password both match", the query now reads as "find any user where the username is empty or where 1=1", and since 1=1 is always true, that matches every row in the table. The app sees rows come back, assumes the login succeeded, and waves you straight through. That's an authentication bypass in action: no password needed, just a quote dropped in the right place.</p>
+<span class="note l" style="--r:-5deg;top:30rem">1=1. always true. like my bad decisions.</span></section>
+<section><h3>Into the Bank of Wareville</h3>
+<p>Now, let us access the BANK OF WAREVILLE’S ADMIN PORTALLLL</p>
+<p>When we type the query <code>' OR 1=1 --</code></p>
+<p>We are in because of course we are! Because Wareville is too weak with its every internet presence.</p>
+<p>Here is the flag we got:</p>
+<p><b>THM{SN34K3D_P45T_TH3_FR0NT_D00R}</b></p>
+<p>We also get:</p>
+<figure class="evidence" style="--r:-.7deg"><a href="../../assets/screens/day-10/shot-01.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-10/shot-01.png" alt="GET Bandits: Operation Files" loading="lazy"></a><figcaption>GET Bandits: Operation Files</figcaption></figure>
+<span class="note r" style="--r:6deg;bottom:2rem">the bandits left their files on the dashboard. rude.</span></section>
+<section><h3>How the banks should have built it</h3>
+<p>Now, how the banks should have built it:</p>
+<figure class="evidence" style="--r:.7deg"><a href="../../assets/screens/day-10/shot-02.png" target="_blank" rel="noopener"><img src="../../assets/screens/day-10/shot-02.png" alt="Vulnerable vs secure: how to fix this" loading="lazy"></a><figcaption>Vulnerable vs secure: how to fix this</figcaption></figure>
+<p>The vulnerable version directly concatenates user input into the SQL query, allowing an attacker to inject their own SQL logic, exactly what we just did with <code>' OR 1=1 --</code>. The secure version uses parameterised queries (also called prepared statements. The idea is simple but powerful: with parameterised queries, user input is always treated as data, never as executable SQL code. McSkidy's <code>' OR 1=1 --</code> would just be stored as a very odd username, not run as a command.</p>
+<p>Once again, we managed to walk in doors without permission and without any tools. Only a single query was enough.</p>
+<span class="note l" style="--r:-4deg;top:6rem">input = data. never code. tattoo it.</span></section>
+<section><h3>Commands &amp; tools</h3>
+<p>Tools: a web browser and one login form. (0 tools, again.)</p>
+<div class="term"><div class="term-bar"><i></i><i></i><i></i>&nbsp;the whole attack</div><pre>username / password field:   ' OR 1=1 --
+
+SELECT * FROM users WHERE username = '' OR 1=1 -- ' AND password = '';
+  -&gt; matches every row -&gt; &quot;login succeeded&quot;</pre></div>
+</section>
 </article>
 <section class="gate"><h3>End of case file 010</h3><p>One more scroll and the next room opens. Or use the button.</p><a class="btn" data-soft href="../11/">ENTER DAY 11</a><div class="gate-bar dn"><i></i></div></section></div></body></html>
